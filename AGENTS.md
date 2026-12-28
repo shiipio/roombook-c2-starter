@@ -1,4 +1,4 @@
-<!-- Verified 2026-12-27 against aa28723. -->
+<!-- Verified 2026-12-27 against 59614d2. -->
 
 # RoomBook
 
@@ -9,6 +9,7 @@ Internal web app for booking the 6 meeting rooms in one office. TypeScript on No
 - Commit on the branch you are on: in the course, that is the group's local copy of a `checkpoint/*` branch. Don't create, switch or push branches unless a person asks.
 - Change one story at a time and stop for a person's review before starting the next.
 - Keep the demo data in `app/seed.ts` fictional; never add real names, emails or phone numbers.
+- Every page must work as plain HTML forms. Do not add JavaScript. Use form fields, buttons and links that the server handles, and keep any interactivity server-side.
 
 ## Where things are
 
@@ -39,6 +40,10 @@ Use these words exactly, in code, pages and documents.
 - **Capacity:** how many people a room seats. It can be not set for a new room.
 - **Equipment:** `screen`, `video` (video conferencing) and `whiteboard`.
 - **Cancelled:** a booking someone cancelled. It stays in the database with `cancelled = 1` and no longer blocks the room.
+- **Host:** the person a booking is for, when someone else booked it (for example Mr Tan, booked by his assistant Siti). The booker and the host can both check in.
+- **Check-in:** the booker or the host pressing Check in on My bookings to confirm the meeting is happening. It is open from 5 minutes before to 10 minutes after the start (until 08:15 for an 08:00 booking).
+- **Released:** a booking RoomBook ended because nobody checked in by the end of the check-in window. Its remaining time is free again. A released booking is not a cancelled one: nobody chose to end it.
+- **No-show:** a booking that was released.
 
 ## Conventions that differ from defaults
 
