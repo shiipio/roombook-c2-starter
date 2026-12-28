@@ -1,0 +1,67 @@
+# Stories of this epic, in build order. Each story's refined file is story-<slug>.md beside this file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "S2.1 Check in from 5 minutes before to 10 minutes after the start"
+description = "The booker or the host checks in from My bookings, from 5 minutes before to 10 minutes after the start; bookings can name a host."
+verify = "Book a room for 5 minutes from now, choose a host, open My bookings as the host: Check in is shown; press it and the booking shows Checked in."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-10", "E02-REQ-11"]
+okrs = ["OKR-3"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-release-unused-rooms/ux-epic-release-unused-rooms/EXPERIENCE.md#my-bookings-with-check-in", "_bmad-output/initiative-find-and-free-rooms/tickets/epic-release-unused-rooms/ux-epic-release-unused-rooms/mockups/my-bookings-with-check-in.html"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "S2.2 Release the room if nobody checks in within 10 minutes"
+description = "Bookings nobody checks in by 10 minutes after the start are released, and the booker sees them as Released."
+verify = "Book a room starting now and do not check in; 11 minutes later My bookings shows the booking as Released."
+covers = ["E02-REQ-03", "E02-REQ-07"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-release-unused-rooms/ux-epic-release-unused-rooms/mockups/my-bookings-with-check-in.html"]
+after = [1]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "S2.3 Released time shows as free in search"
+description = "The rest of a released booking's time shows as free on Find a room and can be booked from the next 15-minute step."
+verify = "Let a booking be released at 10:11, then search 10:15–11:00: the room is listed and can be booked."
+covers = ["E02-REQ-05", "E02-REQ-06"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+after = [2, "1.1"]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "S2.4 Room admins see the no-show count per room"
+description = "The Admin page shows, for each room, how many bookings were released and how many were checked in during the last 28 days."
+verify = "As Mei Ling, open Admin: each room row shows a no-show count and a checked-in count for the last 28 days."
+covers = ["E02-REQ-08", "E02-REQ-09"]
+okrs = ["OKR-1", "OKR-3"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "S2.5 Sync bookings to Outlook calendars"
+description = "Every booking, check-in and release appears in the booker's Outlook calendar, so people see a release where they already look."
+verify = "Book a room: an Outlook calendar entry appears for the booker within 1 minute; when it is released, the entry shows Released."
+covers = ["E02-REQ-07"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+after = [2]
+hitl = false
+risk = "high"
+

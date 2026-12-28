@@ -1,0 +1,69 @@
+# Stories of this epic, in build order. Each story's refined file is story-<slug>.md beside this file.
+
+[[entry]]
+id = 1
+type = "story"
+title = "S1.1 Filter rooms by minimum capacity"
+description = "Staff enter how many people are coming and see only the free rooms that seat at least that many."
+verify = "Search a day with no bookings, 10:00–11:00, for 8 people: Banyan, Kampong and Raffles are listed; Merlion and Orchid are not."
+covers = ["E01-REQ-01", "E01-REQ-05", "E01-REQ-06"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/EXPERIENCE.md#search-with-filters", "_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/mockups/search-with-filters.html"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "S1.2 Filter rooms by equipment"
+description = "Staff tick screen, video or whiteboard and see only the free rooms that have everything they ticked."
+verify = "Search for 8 people with Screen ticked: Banyan and Raffles are listed; Kampong is not."
+covers = ["E01-REQ-02"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/mockups/search-with-filters.html"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "S1.3 Show capacity and equipment in the results"
+description = "Each room in the search results shows how many people it seats and what equipment it has."
+verify = "Search any free time: the Banyan row shows 8 people and screen, whiteboard."
+covers = ["E01-REQ-03"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/mockups/search-with-filters.html"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "S1.4 Say when no room matches, and suggest the nearest alternatives"
+description = "When no free room fits, RoomBook says so and suggests up to 3 nearest alternatives on the same day."
+verify = "Book Raffles 09:00–10:00, then search 09:00–10:00 for 12 people with Video: the page says No room matches and suggests Raffles at another time."
+covers = ["E01-REQ-04"]
+invariants = ["INV-1"]
+context = ["_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/EXPERIENCE.md#no-room-matches"]
+after = [1, 2]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "S1.5 Show a photo of each room"
+description = "Each room in the search results shows a photo, so staff can see the layout before they book."
+verify = "Search any free time: every room row shows a photo of the room."
+covers = ["E01-REQ-03"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "low"
+

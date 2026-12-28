@@ -1,0 +1,18 @@
+# Epics of this initiative, in build order. Adopted verbatim from the PRD Epic map.
+
+[[epic]]
+id = 1
+slug = "epic-find-the-right-room"
+title = "E01 Find the right room"
+description = "Staff search by number of people and equipment, and see each room's capacity and equipment."
+covers = ["CAP-1"]
+okrs = ["OKR-2"]
+
+[[epic]]
+id = 2
+slug = "epic-release-unused-rooms"
+title = "E02 Release unused rooms"
+description = "Bookings can be checked in; bookings nobody checks in are released and their time shows as free."
+covers = ["CAP-2"]
+okrs = ["OKR-1", "OKR-3"]
+after = [{ epic = 1, needs = "the search page with filters, where released time shows as free" }]

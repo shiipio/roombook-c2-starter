@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketch: Find a room with filters</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2433; }
+  .note { background: #fff8d6; border-bottom: 1px solid #e8d98a; padding: .5rem 1rem; font-size: .9rem; }
+  header { background: #1f3a5f; color: #fff; padding: .6rem 1rem; }
+  header b { margin-right: 1.5rem; } header span { margin-right: 1rem; text-decoration: underline; }
+  main { max-width: 56rem; margin: 1.5rem auto; padding: 0 1rem; }
+  .card { background: #fff; border: 1px solid #d9dde3; border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .new { outline: 2px dashed #d9822b; outline-offset: 3px; }
+  label { margin-right: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 1.5rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #e3e6ea; }
+  .box { background: #eef0f3; border: 1px solid #cfd4da; padding: .8rem 1rem; border-radius: 4px; }
+  .muted { color: #5b6473; }
+</style>
+</head>
+<body>
+<div class="note">Sketch only (not working). Orange dashed outlines mark what is new compared with v1.</div>
+<header><b>RoomBook</b><span>Find a room</span><span>My bookings</span></header>
+<main>
+  <h1>Find a free room</h1>
+  <div class="card">
+    <form>
+      <label>Date <input type="date" value="2027-01-12"></label>
+      <label>From <select><option>10:00</option></select></label>
+      <label>To <select><option>11:00</option></select></label>
+      <span class="new">
+        <label>People <input type="number" value="8" min="1" size="3"></label>
+        <label><input type="checkbox" checked> Screen</label>
+        <label><input type="checkbox"> Video</label>
+        <label><input type="checkbox"> Whiteboard</label>
+      </span>
+      <button type="button">Search</button>
+    </form>
+  </div>
+
+  <h2>Free on Tue 12 Jan 2027, 10:00 to 11:00, <span class="new">8 people or more, with a screen</span></h2>
+  <table>
+    <tr><th>Room</th><th>Capacity</th><th class="new">Equipment</th><th></th></tr>
+    <tr><td><b>Banyan</b><br><span class="muted">Level 3, window side.</span></td><td>8 people</td><td class="new">screen, whiteboard</td><td><button type="button">Book</button></td></tr>
+    <tr><td><b>Raffles</b><br><span class="muted">Boardroom, level 4.</span></td><td>20 people</td><td class="new">screen, video, whiteboard</td><td><button type="button">Book</button></td></tr>
+  </table>
+
+  <h2>When nothing fits</h2>
+  <p class="muted">Search: 09:00 to 10:00, 12 people or more, with video.</p>
+  <div class="box new">
+    <b>No room matches.</b>
+    <p>Nearest alternatives on the same day:</p>
+    <table>
+      <tr><td>Raffles</td><td>20 people</td><td>screen, video, whiteboard</td><td>10:30 to 11:30</td><td><button type="button">Book</button></td></tr>
+      <tr><td>Raffles</td><td>20 people</td><td>screen, video, whiteboard</td><td>11:30 to 12:30</td><td><button type="button">Book</button></td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

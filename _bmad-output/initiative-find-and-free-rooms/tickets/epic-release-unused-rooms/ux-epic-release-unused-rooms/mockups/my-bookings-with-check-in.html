@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketch: My bookings with check-in</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2433; }
+  .note { background: #fff8d6; border-bottom: 1px solid #e8d98a; padding: .5rem 1rem; font-size: .9rem; }
+  header { background: #1f3a5f; color: #fff; padding: .6rem 1rem; }
+  header b { margin-right: 1.5rem; } header span { margin-right: 1rem; text-decoration: underline; }
+  main { max-width: 56rem; margin: 1.5rem auto; padding: 0 1rem; }
+  .new { outline: 2px dashed #d9822b; outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-bottom: 1.5rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #e3e6ea; vertical-align: top; }
+  tr.released td { color: #8a929e; background: #f1f2f4; }
+  .muted { color: #5b6473; font-size: .9rem; }
+  .ok { color: #1b5e20; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="note">Sketch only (not working). It is 09:57 on Tue 12 Jan 2027 and you are Siti Rahman. Orange dashed outlines mark what is new compared with v1.</div>
+<header><b>RoomBook</b><span>Find a room</span><span>My bookings</span></header>
+<main>
+  <h1>My bookings</h1>
+  <table>
+    <tr><th>When</th><th>Room</th><th>Meeting</th><th class="new">Status</th><th></th></tr>
+    <tr>
+      <td>Tue 12 Jan 2027<br>10:00 to 11:30</td><td>Raffles</td>
+      <td>Quarterly operations review<br><span class="muted new">For Tan Wee Kiat</span></td>
+      <td class="new">Booked</td>
+      <td><button type="button" class="new">Check in</button> <button type="button">Cancel</button></td>
+    </tr>
+    <tr>
+      <td>Tue 12 Jan 2027<br>09:00 to 09:30</td><td>Merlion</td>
+      <td>Diary planning with Mr Tan</td>
+      <td class="new"><span class="ok">Checked in</span></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Tue 12 Jan 2027<br>14:00 to 15:00</td><td>Orchid</td>
+      <td>Vendor call<br><span class="muted new">Booked by Ravi Kumar</span></td>
+      <td class="new">Booked<br><span class="muted">Check in from 13:55</span></td>
+      <td><button type="button">Cancel</button></td>
+    </tr>
+    <tr class="released">
+      <td>Mon 11 Jan 2027<br>16:00 to 17:00</td><td>Banyan</td>
+      <td>Travel booking review</td>
+      <td class="new">Released<br><span class="muted">at 16:11, nobody checked in</span></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <h2>Book page: new field</h2>
+  <p class="new">Booked for
+    <select><option>Me (Siti Rahman)</option><option selected>Tan Wee Kiat</option><option>Priya Nair</option></select>
+  </p>
+</main>
+</body>
+</html>
