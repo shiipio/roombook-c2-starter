@@ -1,0 +1,116 @@
+# RoomBook: course project for "Product Development with AI"
+
+RoomBook is a small web app for booking the meeting rooms in one office. Version 1 is already built and documented. On the course you take a new feature from a stakeholder's request to a built, checked story, using Claude Code and the BMAD Method.
+
+You do not need to write or read code. You will type a few commands in a terminal; each one is written out below.
+
+## 1. Before the course: set up your laptop (about 30 minutes)
+
+Do this at least two days before the course, so we can help if something goes wrong.
+
+1. **Install the tools.**
+   - **Node.js 22.18 or newer:** the LTS installer from [nodejs.org](https://nodejs.org). RoomBook runs on it, and so does `/grill-with-ui`.
+   - **uv:** follow the one-line install at [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/). BMAD's skills run small Python helper scripts with uv. You do not need to install Python: uv fetches its own the first time (if your network blocks that, the setup check tells you what to do).
+   - **Git:** from [git-scm.com](https://git-scm.com) on Windows. On a Mac, run `git --version` in Terminal and accept the prompt.
+   - **Claude Code:** install it from [claude.com/claude-code](https://claude.com/claude-code) and log in with the course account.
+
+   After installing, close the terminal and open a new one, so it can find the new tools.
+
+2. **Get the course project.** Open a terminal (Windows: *Terminal* or *PowerShell*; Mac: *Terminal*) and run:
+
+   ```
+   git clone <course repository link> roombook
+   cd roombook
+   ```
+
+3. **Run the setup check.**
+
+   ```
+   npm run check
+   ```
+
+   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**. If a line says **FAIL**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
+
+4. **Check BMAD inside Claude Code.** In the same folder, type `claude` to start Claude Code, then type:
+
+   ```
+   /bmad status
+   ```
+
+   It should say BMad Method 7.3.0 is installed. Type `/exit` to leave Claude Code.
+
+## 2. Start RoomBook
+
+```
+npm start
+```
+
+Open the link it prints (usually <http://127.0.0.1:8000>) in your browser. Choose who you are from the list, then find and book a room. To stop RoomBook, click in the terminal window and press **Ctrl+C**.
+
+To run the tests: `npm test`.
+
+## 3. Checkpoint branches
+
+The course moves through 7 checkpoints, plus one extra branch for Activity 5. Each one is a branch you can switch to at any time, for example if your group falls behind or an AI run goes wrong.
+
+| Branch | What it contains |
+|---|---|
+| `checkpoint/c2-cp0` | The starting point: RoomBook v1, its documents, Mei Ling's request and Mr Tan's email (same as `main`) |
+| `checkpoint/c2-cp1` | A feature brief from Mary, the analyst |
+| `checkpoint/c2-cp2` | A PRD addendum from John, the product manager |
+| `checkpoint/c2-cp2-stories` | Checkpoint 2 plus Sofia's story breakdown, as she writes it (8 stories in `tickets.toml`), so Activity 5 can start from it |
+| `checkpoint/c2-cp3` | Epics and stories from Sofia, the product owner, and sketches of the changed screens |
+| `checkpoint/c2-cp4` | The project context file (`AGENTS.md`) with a guard rule added |
+| `checkpoint/c2-cp5` | Story S1.1 built |
+| `checkpoint/c2-cp6` | Both epics released, plus 4 weeks of evidence from after the release |
+
+**Switch to a checkpoint:**
+
+```
+git switch checkpoint/c2-cp2
+```
+
+If git says you have changes that would be overwritten, either keep your work on your own branch first (see below), or throw the changes away with `git restore .` (this cannot be undone).
+
+After switching, stop RoomBook (Ctrl+C) and start it again. The demo data resets itself if a checkpoint needs it.
+
+**Make your own branch to work on** (do this before you ask an agent to change anything):
+
+```
+git switch -c team-blue checkpoint/c2-cp3
+```
+
+This makes a branch called `team-blue` that starts from checkpoint 3. Use your group's name. Never change or commit to the `checkpoint/...` branches or `main`: they are the shared reference points. To save your work on your branch:
+
+```
+git add -A
+git commit -m "our feature brief"
+```
+
+## 4. Where things are
+
+| Folder or file | What it is |
+|---|---|
+| `docs/` | RoomBook's v1 PRD and architecture, Mei Ling's request and Mr Tan's email |
+| `AGENTS.md` | The project context: the house rules every AI agent reads first |
+| `_bmad-output/` | Where BMAD writes the brief, PRD, epics and stories (from checkpoint 1) |
+| `handouts/` | Course handouts and templates |
+| `app/` | RoomBook's code (TypeScript). You will not need to read it. |
+| `tests/` | RoomBook's tests |
+| `check.mjs` | The setup check (`npm run check`) |
+
+## 5. Tool versions (pinned for this course)
+
+- **BMAD Method 7.3.0** (Core Tools and Method modules, for Claude Code), installed with `npx bmad-method@7.3.0 install -m method -t claude-code -y` and then `bmad setup`. The skills are in `.claude/skills/`, the setup in `_bmad/`. Please do not run `bmad update` during the course.
+- **grill-with-ui** by Jason Ku, MIT licence, copied from <https://github.com/jasonku09/grill-with-ui> at commit `fc0de407ff3ca5c981304afba0ecf059ed5ce6cd` into `.claude/skills/grill-with-ui/` (its `LICENSE` is kept there).
+- **Node.js packages:** exact versions in `package.json` and `package-lock.json` (Hono 4.13.28, @hono/node-server 2.2.0, TypeScript 6.0.3, @types/node 22.20.8). None of them contains native code. The database is `node:sqlite`, which is part of Node.js.
+
+BMAD Method is MIT licensed, © BMad Code, LLC (<https://github.com/bmad-code-org/BMAD-METHOD>).
+
+## 6. If something goes wrong
+
+- **"command not found" or "is not recognized"** after installing a tool: close the terminal, open a new one, and try again.
+- **`npm install` fails behind a company proxy:** ask IT for the proxy address, then run `npm config set proxy http://<address>` and `npm config set https-proxy http://<address>`, and run the check again.
+- **RoomBook says a port is in use:** it picks the next free port by itself; use the link it prints.
+- **The demo data looks odd:** stop RoomBook, delete the `data` folder, and start it again.
+- **Anything else:** run `npm run check` and send a screenshot to the course team.
