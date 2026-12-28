@@ -5,7 +5,8 @@
  *     A booking that ends at 11:00 and one that starts at 11:00 do not overlap.
  * R2  Valid times only: start before end, 15-minute steps, within opening hours,
  *     not in the past.
- * R3  Capacity: show each room's capacity when searching (basic version).
+ * R3  Capacity: show each room's capacity when searching, and filter by the
+ *     number of people (S1.1).
  */
 import { addDays } from "./clock.ts";
 import type { Booking, BookingRow, Conn, Room, User } from "./db.ts";
@@ -102,9 +103,19 @@ export function findClash(conn: Conn, roomId: number, day: string, start: string
   return activeBookings(conn, roomId, day).find((b) => overlaps(start, end, b.start_time, b.end_time));
 }
 
-/** Rooms with no booking that overlaps the given time (R1), with capacity (R3). */
-export function freeRooms(conn: Conn, day: string, start: string, end: string): Room[] {
-  const rooms = conn.prepare("SELECT * FROM rooms ORDER BY name").all() as unknown as Room[];
+/**
+ * Rooms with no booking that overlaps the given time (R1), with capacity (R3).
+ *
+ * With minPeople, only rooms big enough for that many people (S1.1).
+ */
+export function freeRooms(conn: Conn, day: string, start: string, end: string, minPeople?: number): Room[] {
+  let sql = "SELECT * FROM rooms";
+  const params: number[] = [];
+  if (minPeople) {
+    sql += " WHERE capacity > ?";
+    params.push(minPeople);
+  }
+  const rooms = conn.prepare(sql + " ORDER BY name").all(...params) as unknown as Room[];
   return rooms.filter((room) => findClash(conn, room.id, day, start, end) === undefined);
 }
 

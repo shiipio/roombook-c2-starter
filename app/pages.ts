@@ -65,18 +65,20 @@ app.get("/find", (c) =>
     const day = c.req.query("day") ?? "";
     const start = c.req.query("start") ?? "09:00";
     const end = c.req.query("end") ?? "10:00";
+    const people = c.req.query("people") ?? "";
+    const minPeople = /^\d+$/.test(people) && Number(people) > 0 ? Number(people) : undefined;
     let rooms, error;
     if (day) {
       try {
         const [d, s, e] = [booking.parseDay(day), booking.parseTime(start), booking.parseTime(end)];
         booking.checkTimes(s, e);
-        rooms = booking.freeRooms(conn, d, s, e);
+        rooms = booking.freeRooms(conn, d, s, e, minPeople);
       } catch (exc) {
         if (!(exc instanceof BookingError)) throw exc;
         error = exc.message;
       }
     }
-    return c.html(findPage({ ...page(conn, user), rooms, error, day: day || clock.today(), start, end }));
+    return c.html(findPage({ ...page(conn, user), rooms, error, day: day || clock.today(), start, end, minPeople }));
   }),
 );
 
