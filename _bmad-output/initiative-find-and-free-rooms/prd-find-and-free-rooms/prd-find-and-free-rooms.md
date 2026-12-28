@@ -5,7 +5,7 @@ label: "Initiative PRD"
 version: 1.5.0
 status: final
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 sources:
   - _bmad-output/initiative-find-and-free-rooms/brief-find-and-free-rooms/brief-find-and-free-rooms.md
   - docs/prd-v1.md
@@ -40,8 +40,10 @@ People cannot find a room that fits their meeting, so they book the wrong room a
 | User | What they need from this change |
 |---|---|
 | Staff who book rooms | Find a free room that fits the number of people and has the right equipment |
+| Assistants who book for someone else (for example Siti Rahman for Mr Tan) | Book a room for their director and check in for them, without attending |
+| HR and trainers | Interview and training days are never released |
 | Room admins (Facilities, office coordinator) | Unused bookings released automatically; a count of no-shows per room |
-| Directors | Their meetings are not lost |
+| Directors | Their meetings are not lost when they arrive late |
 
 ## OKRs
 
@@ -83,7 +85,8 @@ Counter-metric: complaints about rooms released while people were on their way (
 |---|---|---|---|
 | Booking | One room for one time range on one day (v1) | booked, checked in, released, cancelled | RoomBook database |
 | Booker | The person who made the booking (v1) | | RoomBook database |
-| Check-in | Someone confirming the booked meeting is happening | | RoomBook database |
+| Host | The person a booking is for, when someone else booked it (for example Mr Tan, booked by Siti) | | RoomBook database |
+| Check-in | The booker or the host confirming, on RoomBook, that the meeting is happening | | RoomBook database |
 | Released booking | A booking RoomBook ended because nobody checked in; its time is free again | | RoomBook database |
 | No-show | A booking that was released | | RoomBook database |
 | Room | A meeting room with capacity and equipment (v1) | | RoomBook database |
@@ -106,6 +109,7 @@ Seams: none. RoomBook has no outside systems; this change adds none.
 - **UJ-1 — Priya gets a room for 8 with a screen.** Priya searches for tomorrow 10:00–11:00, 8 people, screen (E01). RoomBook lists only the rooms that fit, with capacity and equipment (E01). She books Banyan.
 - **UJ-2 — An unused room goes back to the pool.** Jason books Orchid at 14:00 "just in case" and does not go. Nobody checks in, and RoomBook releases the booking (E02). At 14:20 Marcus searches, sees Orchid free and books it (E01, E02).
 - **UJ-3 — Mei Ling sees where rooms go unused.** On the Admin page, Mei Ling sees the no-show count for each room over the last 4 weeks (E02).
+- **UJ-4 — Siti checks in for Mr Tan.** Siti books Raffles for Mr Tan's 09:00 review and names him as the host (E02). At 09:03 she sees he is in the room and checks in from her desk (E02).
 
 ## Capabilities Matrix
 
@@ -136,8 +140,10 @@ Take E01 first: it is smaller, it changes only the search page, and it delivers 
 
 | ID | Decision or question | Owner | Needed by |
 |---|---|---|---|
-| OQ-1 | How long after the start a booking is released, and whether senior meetings get longer | Mei Ling Goh and Tan Wee Kiat | Before E02 build |
 | OQ-2 | How to compare Mei Ling's manual November count with RoomBook's released count | Product team | Before release |
+
+- Decision (2026-12-17): every booking is released 10 minutes after its start if nobody checks in; bookings of 4 hours or more are never released; the booker or the host can check in from anywhere. Mei Ling Goh and Tan Wee Kiat agreed this on 17 December; Mr Tan's condition is that Siti can check in for him.
+- Decision (2026-12-17): RoomBook v1 rules R1 and R2 stay unchanged, including 15-minute steps.
 
 - **Risk:** staff do not know about check-in, and their rooms are released. *Action:* Facilities emails all staff before E02 goes live.
 - **Risk:** the February intake arrives before E02 is ready. *Action:* E01 ships first and alone.

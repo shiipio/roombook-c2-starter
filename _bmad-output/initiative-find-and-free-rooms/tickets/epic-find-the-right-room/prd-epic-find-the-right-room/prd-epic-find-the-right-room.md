@@ -5,7 +5,7 @@ label: "Epic PRD"
 version: 1.2.0
 status: final
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 sources:
   - _bmad-output/initiative-find-and-free-rooms/prd-find-and-free-rooms/prd-find-and-free-rooms.md
   - docs/prd-v1.md
@@ -54,8 +54,8 @@ Today (v1) the Find a room page asks for a date, start and end, and lists every 
   - *Acceptance:* with Raffles booked 09:00–10:00, a search for 12 people with video at 09:00 shows "No room matches" and at least one alternative.
 - **E01-REQ-05 — Filters are optional:** IF a user sets no filters, THEN RoomBook shall list every free room, as in v1.
   - *Acceptance:* a search with no filters lists the same rooms as v1 did.
-- **E01-REQ-06 — Quick search:** Search should be quick, with any combination of filters.
-  - *Acceptance:* searching with all filters set feels as fast as searching without them.
+- **E01-REQ-06 — Search response time:** WHEN a user searches with any combination of filters, RoomBook shall show the results page within 1 second.
+  - *Acceptance:* Given the demo data and the app running on a course laptop, when a user searches for 8 people with Screen and Video ticked, then the results page loads within 1 second in 19 of 20 tries.
 
 ## Rules, edge cases and failure modes
 
