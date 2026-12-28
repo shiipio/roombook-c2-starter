@@ -1,0 +1,59 @@
+# Stories of epic-find-the-right-room, in build order (verbatim from the epic PRD Chunky story slice map).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Filter by people"
+description = "Staff enter a number of people on Find a room and see only free rooms that seat at least that many; with no number, the list is the same as v1."
+verify = "On the demo day, search 17:00-18:00 for 8 people: Banyan, Kampong and Raffles are listed; Merlion and Orchid are not; Sentosa per the open question."
+covers = ["E01-REQ-01", "E01-REQ-05", "E01-REQ-06"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "low"
+unknown = "Does a people filter include or exclude a room whose capacity is not set (Sentosa)? Owner: Mei Ling Goh."
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Filter by equipment"
+description = "Staff tick screen, video or whiteboard on Find a room and see only free rooms that have every ticked item, alone or with the people filter."
+verify = "On the demo day, search 17:00-18:00 for 8 people with Screen ticked: Banyan and Raffles are listed; Kampong is not; Sentosa per story 1's open question."
+covers = ["E01-REQ-02", "E01-REQ-05", "E01-REQ-06"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Room details in results"
+description = "Each room in the Find a room results shows its capacity and its equipment."
+verify = "In a search where Banyan is free, the Banyan row shows \"8 people\" and \"screen, whiteboard\"."
+covers = ["E01-REQ-03"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "No room matches"
+description = "When no free room matches the search, Find a room says \"No room matches\" and suggests up to 3 nearest alternatives."
+verify = "On the demo day (Raffles booked 09:00-10:30), search 09:00-10:00 for 12 people with Video, and separately for 21 people: each shows \"No room matches\" and 1 to 3 alternatives that fit the definition of nearest. Sentosa per story 1's open question."
+covers = ["E01-REQ-04"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = [3]
+hitl = false
+risk = "medium"
+unknown = "E01-OQ-1: what counts as \"nearest\" - the same room at another time, or another room at the same time? Owner: Mei Ling Goh."
+refine = true

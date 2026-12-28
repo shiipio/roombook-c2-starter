@@ -1,0 +1,18 @@
+# Epics of initiative-find-and-free-rooms, in build order (verbatim from the initiative PRD Epic map).
+
+[[epic]]
+id = 1
+slug = "epic-find-the-right-room"
+title = "Find the right room"
+description = "Staff search by number of people and equipment, and see each room's capacity and equipment, so a search for 8 people with a screen lists only free rooms that fit."
+covers = ["CAP-1"]
+okrs = ["OKR-2"]
+
+[[epic]]
+id = 2
+slug = "epic-release-unused-rooms"
+title = "Release unused rooms"
+description = "Bookings can be checked in; bookings nobody checks in are released, and another person can book the room straight away."
+covers = ["CAP-2"]
+okrs = ["OKR-1", "OKR-3"]
+after = [{ epic = 1, needs = "E01's changes to the free-room search, which E02 story 3 also changes; one code lane" }]
