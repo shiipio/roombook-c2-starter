@@ -11,6 +11,7 @@ sources:
 companions:
   - _bmad-output/initiative-find-and-free-rooms/tickets/epic-release-unused-rooms/prd-epic-release-unused-rooms/prd-epic-release-unused-rooms.md
   - _bmad-output/initiative-find-and-free-rooms/tickets/epic-release-unused-rooms/ux-epic-release-unused-rooms/EXPERIENCE.md
+status: done
 refined: true
 risk: high
 ---

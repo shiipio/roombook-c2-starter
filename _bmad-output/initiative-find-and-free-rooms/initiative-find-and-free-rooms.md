@@ -9,6 +9,7 @@ sources:
 companions:
   - docs/prd-v1.md
   - docs/architecture.md
+status: in-progress
 risk: medium
 ---
 

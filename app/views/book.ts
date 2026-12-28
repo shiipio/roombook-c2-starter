@@ -9,11 +9,12 @@ export interface BookPage extends Page {
   start: string;
   end: string;
   title: string;
+  hostId: number | null;
   error: string | undefined;
 }
 
 export function bookPage(page: BookPage) {
-  const { room, day, start, end, title, error, user } = page;
+  const { room, day, start, end, title, hostId, error, user, users } = page;
   return layout(page, `Book ${room.name}`, html`
 <h1>Book ${room.name}</h1>
 <p class="muted">${room.capacity ? `Seats ${room.capacity} people.` : "Capacity not set."} ${room.description}</p>
@@ -33,7 +34,16 @@ ${error ? html`<p class="error">${error}</p>` : ""}
         <select name="end">${timeOptions(timeSlots(), end)}</select>
       </label>
     </p>
-    <p class="muted">Booked by ${user?.name}.</p>
+    <p>
+      <label>Booked for
+        <select name="host_id">
+          <option value="">Me (${user?.name})</option>
+          ${users.filter((u) => u.id !== user?.id).map((u) => html`
+          <option value="${u.id}"${hostId === u.id ? " selected" : ""}>${u.name}</option>`)}
+        </select>
+      </label>
+    </p>
+    <p class="muted">Booked by ${user?.name}. The person it is for can also check in.</p>
     <button type="submit">Book this room</button>
     <a href="/find?day=${day}&start=${start}&end=${end}">Back to search</a>
   </form>

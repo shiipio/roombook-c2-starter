@@ -28,6 +28,11 @@ export function freshDatabaseForEachTest(): void {
   });
 }
 
+/** Move "now" during a test: setNow("2027-01-13T10:05"). The next test starts at NOW again. */
+export function setNow(when: string): void {
+  clock.setNow(when);
+}
+
 /** The test's database, opened once per test and closed after it. */
 export function database(): Conn {
   open ??= db.connect();

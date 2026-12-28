@@ -11,6 +11,7 @@ sources:
 companions:
   - _bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/prd-epic-find-the-right-room/prd-epic-find-the-right-room.md
   - _bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/ux-epic-find-the-right-room/EXPERIENCE.md
+status: done
 refined: true
 risk: low
 ---
@@ -44,6 +45,9 @@ Staff who need a room for 8 with a screen find one on their first search, and fe
 - **E01-REQ-05 — Filters are optional:** IF a user sets no filters, THEN RoomBook shall list every free room, as in v1.
 - **E01-REQ-06 — Search response time:** WHEN a user searches with any combination of filters, RoomBook shall show the results page within 1 second.
 
+- **E01-REQ-07 — Rooms with no capacity set:** WHEN a user searches with a number of people, RoomBook shall keep rooms whose capacity is not set in the results, marked "Not set".
+- **E01-REQ-08 — Search keeps the filters:** WHEN RoomBook shows search results, RoomBook shall show the search form with the same date, times, number of people and equipment the user searched with.
+
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
@@ -52,6 +56,9 @@ Staff who need a room for 8 with a screen find one on their first search, and fe
 | **S1.2** | Staff tick screen, video or whiteboard and see only the free rooms that have everything they ticked. | E01-REQ-02, E01-REQ-05, E01-REQ-06 | INV-1 | OKR-2 |
 | **S1.3** | Each room in the search results shows how many people it seats and what equipment it has. | E01-REQ-03 | INV-1 | OKR-2 |
 | **S1.4** | When no free room fits, RoomBook says so and suggests up to 3 nearest alternatives on the same day. | E01-REQ-04 | INV-1 | — |
+| **Bug 1.6** | A room that seats exactly the number searched for is listed. | E01-REQ-01 | INV-1 | — |
+| **Bug 1.7** | The search form keeps its filters. | E01-REQ-08 | INV-1 | — |
+| **Bug 1.8** | Rooms with no capacity set stay in filtered results. | E01-REQ-07 | INV-1 | — |
 | **S1.5** | Each room in the search results shows a photo, so staff can see the layout before they book. | E01-REQ-03 | INV-1 | — |
 
 ## Done when
@@ -78,4 +85,5 @@ Staff who need a room for 8 with a screen find one on their first search, and fe
 - Decision (2026-12-17): "nearest alternatives" means the rooms that match, at the nearest free times on the same day (Mei Ling Goh). Settles E01-OQ-1.
 - Decision (2026-12-17): stories adopted from the Epic PRD slice map, plus S1.5 room photos to make the results easier to judge.
 - Decision (2027-01-05, ready-to-build review): S1.5 room photos dropped; nobody asked for it and photos are a non-goal of the initiative.
+- Decision (2027-01-12, S1.1 review): rooms with no capacity set stay in filtered results, marked "Not set" (E01-REQ-07); search keeps its filters (E01-REQ-08). Three bugs raised against S1.1 (entries 6, 7, 8).
 - Parked: OKR-2 is read from the Facilities complaint log, outside RoomBook, so no RoomBook requirement measures it (Epic PRD, Instrumentation).

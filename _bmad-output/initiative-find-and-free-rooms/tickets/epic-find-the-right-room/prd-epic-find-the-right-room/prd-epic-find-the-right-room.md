@@ -5,7 +5,7 @@ label: "Epic PRD"
 version: 1.2.0
 status: final
 created: 2026-12-16
-updated: 2026-12-17
+updated: 2027-01-12
 sources:
   - _bmad-output/initiative-find-and-free-rooms/prd-find-and-free-rooms/prd-find-and-free-rooms.md
   - docs/prd-v1.md
@@ -56,6 +56,10 @@ Today (v1) the Find a room page asks for a date, start and end, and lists every 
   - *Acceptance:* a search with no filters lists the same rooms as v1 did.
 - **E01-REQ-06 — Search response time:** WHEN a user searches with any combination of filters, RoomBook shall show the results page within 1 second.
   - *Acceptance:* Given the demo data and the app running on a course laptop, when a user searches for 8 people with Screen and Video ticked, then the results page loads within 1 second in 19 of 20 tries.
+- **E01-REQ-07 — Rooms with no capacity set:** WHEN a user searches with a number of people, RoomBook shall keep rooms whose capacity is not set in the results, marked "Not set". *(added 2027-01-12 after the S1.1 review)*
+  - *Acceptance:* Given Sentosa has no capacity set and is free, when a user searches for 8 people, then Sentosa is listed with "Not set".
+- **E01-REQ-08 — Search keeps the filters:** WHEN RoomBook shows search results, RoomBook shall show the search form with the same date, times, number of people and equipment the user searched with. *(added 2027-01-12 after the S1.1 review)*
+  - *Acceptance:* Given a user searched for 8 people with Screen ticked, when they change only the date and search again, then the search still uses 8 people and Screen.
 
 ## Rules, edge cases and failure modes
 
@@ -93,6 +97,8 @@ None.
 | E01-REQ-04 | S4 |
 | E01-REQ-05 | S1, S2 |
 | E01-REQ-06 | S1, S2 |
+| E01-REQ-07 | Bug 1.8 |
+| E01-REQ-08 | Bug 1.7 |
 | INV-1 | S1–S4 (search never offers a booked room) |
 
 ## Open questions

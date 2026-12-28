@@ -67,3 +67,39 @@ after = []
 hitl = false
 risk = "low"
 
+
+[[entry]]
+id = 6
+type = "bug"
+title = "A room for exactly 8 is missing from \"8 or more\""
+description = "Found when checking S1.1 against its story. A search for 8 people does not list Banyan, which seats exactly 8."
+verify = "WHEN a user searches for 8 people, RoomBook shall list Banyan (capacity 8)."
+covers = ["E01-REQ-01"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 7
+type = "bug"
+title = "The people filter resets when the date changes"
+description = "Found when checking S1.1 against its story. After a search with People set, the People field is empty again."
+verify = "WHEN RoomBook shows search results, the People field shall show the number the user searched with."
+covers = ["E01-REQ-08"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 8
+type = "bug"
+title = "Rooms without a capacity disappear from filtered results"
+description = "Found when checking S1.1 against its story. Sentosa has no capacity set."
+verify = "WHEN a user searches with a number of people, RoomBook shall list a free room with no capacity set, marked \"Not set\"."
+covers = ["E01-REQ-07"]
+invariants = ["INV-1"]
+after = [1]
+hitl = false
+risk = "low"

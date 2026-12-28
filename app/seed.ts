@@ -29,14 +29,38 @@ export function nextWorkingDay(today: string): string {
   return day;
 }
 
-/** room name, booked by, title, day, start, end. */
-export function sampleBookings(today: string): [string, string, string, string, string, string][] {
+/** room name, booked by, booked for (null = the booker), title, day, start, end. */
+export function sampleBookings(today: string): [string, string, string | null, string, string, string, string][] {
   const day = nextWorkingDay(today);
   return [
-    ["Raffles", "Siti Rahman", "Mr Tan: quarterly operations review", day, "09:00", "10:30"],
-    ["Kampong", "Aisha Hamid", "Interviews: graduate intake", day, "09:00", "17:00"],
-    ["Banyan", "Jason Wong", "Sprint review", day, "10:00", "11:00"],
-    ["Orchid", "Priya Nair", "Design critique", day, "14:00", "15:00"],
-    ["Merlion", "Marcus Lee", "1:1 with Priya", day, "16:00", "16:30"],
+    ["Raffles", "Siti Rahman", "Tan Wee Kiat", "Quarterly operations review", day, "09:00", "10:30"],
+    ["Kampong", "Aisha Hamid", null, "Interviews: graduate intake", day, "09:00", "17:00"],
+    ["Banyan", "Jason Wong", null, "Sprint review", day, "10:00", "11:00"],
+    ["Orchid", "Priya Nair", null, "Design critique", day, "14:00", "15:00"],
+    ["Merlion", "Marcus Lee", null, "1:1 with Priya", day, "16:00", "16:30"],
   ];
+}
+
+export function pastWorkingDays(today: string, count: number): string[] {
+  const days: string[] = [];
+  let day = today;
+  while (days.length < count) {
+    day = addDays(day, -1);
+    if (!isWeekend(day)) days.push(day);
+  }
+  return days;
+}
+
+/**
+ * Earlier bookings, so the Admin page has check-in and no-show counts to show.
+ *
+ * room, booked by, title, day, start, end, checked in at (HH:MM or null), released (true/false)
+ */
+export function sampleHistory(today: string): [string, string, string, string, string, string, string | null, boolean][] {
+  return pastWorkingDays(today, 10).flatMap((day, n) => [
+    ["Banyan", "Jason Wong", "Daily stand-up", day, "09:30", "10:00", "09:31", false],
+    ["Orchid", "Priya Nair", "Customer call", day, "11:00", "12:00", n % 3 === 0 ? null : "11:02", n % 3 === 0],
+    ["Raffles", "Siti Rahman", "Leadership sync", day, "14:00", "15:00", "14:07", false],
+    ["Merlion", "Marcus Lee", "Test planning", day, "15:00", "15:30", n % 2 === 0 ? null : "15:04", n % 2 === 0],
+  ] as [string, string, string, string, string, string, string | null, boolean][]);
 }

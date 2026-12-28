@@ -8,10 +8,11 @@
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { clockTime, minutes } from "./booking.ts";
 import * as clock from "./clock.ts";
 import * as seed from "./seed.ts";
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 const DEFAULT_DB = join(import.meta.dirname, "..", "data", "roombook.db");
 
 const SCHEMA = `
@@ -31,13 +32,16 @@ CREATE TABLE users (
 CREATE TABLE bookings (
     id         INTEGER PRIMARY KEY,
     room_id    INTEGER NOT NULL REFERENCES rooms(id),
-    user_id    INTEGER NOT NULL REFERENCES users(id),
+    user_id    INTEGER NOT NULL REFERENCES users(id),   -- the booker
+    host_id    INTEGER REFERENCES users(id),            -- who it is for; NULL = the booker
     title      TEXT NOT NULL,
     day        TEXT NOT NULL,            -- YYYY-MM-DD
     start_time TEXT NOT NULL,            -- HH:MM
     end_time   TEXT NOT NULL,            -- HH:MM
     created_at TEXT NOT NULL,
-    cancelled  INTEGER NOT NULL DEFAULT 0
+    cancelled  INTEGER NOT NULL DEFAULT 0,
+    checked_in_at TEXT,                  -- YYYY-MM-DDTHH:MM, NULL = not checked in
+    released_at   TEXT                   -- YYYY-MM-DDTHH:MM, NULL = not released
 );
 `;
 
@@ -62,19 +66,23 @@ export interface User {
 export interface Booking {
   id: number;
   room_id: number;
-  user_id: number;
+  user_id: number; // the booker
+  host_id: number | null; // who it is for; null = the booker
   title: string;
   day: string;
   start_time: string;
   end_time: string;
   created_at: string;
   cancelled: number; // 1 = cancelled
+  checked_in_at: string | null;
+  released_at: string | null;
 }
 
-/** A booking with the room's name and the booker's name, for lists. */
+/** A booking with the room's name, the booker's name and the host's name, for lists. */
 export interface BookingRow extends Booking {
   room_name: string;
   user_name: string;
+  host_name: string | null;
 }
 
 export function dbPath(): string {
@@ -111,12 +119,17 @@ export function rebuild(conn: Conn): void {
   for (const user of seed.USERS) addUser.run(...user);
   const now = clock.now();
   const addBooking = conn.prepare(
-    `INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time, created_at)
+    `INSERT INTO bookings (room_id, user_id, host_id, title, day, start_time, end_time, created_at,
+                           checked_in_at, released_at)
      VALUES ((SELECT id FROM rooms WHERE name = ?), (SELECT id FROM users WHERE name = ?),
-             ?, ?, ?, ?, ?)`,
+             (SELECT id FROM users WHERE name = ?), ?, ?, ?, ?, ?, ?, ?)`,
   );
-  for (const [room, user, title, day, start, end] of seed.sampleBookings(clock.today())) {
-    addBooking.run(room, user, title, day, start, end, now);
+  for (const [room, user, host, title, day, start, end] of seed.sampleBookings(clock.today())) {
+    addBooking.run(room, user, host, title, day, start, end, now, null, null);
+  }
+  for (const [room, user, title, day, start, end, checkedIn, released] of seed.sampleHistory(clock.today())) {
+    const releasedAt = released ? `${day}T${clockTime(minutes(start) + 11)}` : null;
+    addBooking.run(room, user, null, title, day, start, end, now, checkedIn ? `${day}T${checkedIn}` : null, releasedAt);
   }
   conn.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
   conn.exec("COMMIT");

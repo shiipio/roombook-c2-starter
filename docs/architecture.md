@@ -1,7 +1,7 @@
 ---
 title: "RoomBook: Architecture"
 status: current
-updated: 2026-06-22
+updated: 2027-01-29
 ---
 
 # RoomBook: Architecture
@@ -39,7 +39,8 @@ No package RoomBook installs contains native code: Hono, its Node.js server, Typ
 app/
   server.ts     starts the web server (npm start)
   pages.ts      the pages: one handler per page or form
-  booking.ts    the booking rules (R1 overlap, R2 valid times, R3 capacity)
+  booking.ts    the booking rules (R1 overlap, R2 valid times, R3 capacity) and search filters
+  checkin.ts    check-in and release of unused bookings (epic E02)
   db.ts         database tables and their types, connection, rebuild with demo data
   seed.ts       the demo data: 6 rooms, 8 people, a few bookings
   clock.ts      "now", in one place so tests can set it, and helpers for days
@@ -56,13 +57,15 @@ erDiagram
   USERS ||--o{ BOOKINGS : "makes"
   ROOMS { int id string name int capacity string equipment string description }
   USERS { int id string name string job_title string role }
-  BOOKINGS { int id int room_id int user_id string title string day string start_time string end_time bool cancelled }
+  BOOKINGS { int id int room_id int user_id int host_id string title string day string start_time string end_time bool cancelled string checked_in_at string released_at }
 ```
 
 - `capacity` can be empty while Facilities has not measured a new room yet.
 - `equipment` is a comma-separated list of `screen`, `video` and `whiteboard`.
 - `role` is `staff` or `room_admin`.
 - Cancelling a booking sets `cancelled`; nothing is deleted.
+- `host_id` is the person a booking is for, when someone else booked it. Empty means the booker.
+- Checking in sets `checked_in_at`. Releasing a booking sets `released_at`; a released booking no longer blocks the room.
 - Days are stored as `YYYY-MM-DD` and times as `HH:MM`, in office local time. The code keeps them as text too, because text in these formats compares and sorts correctly.
 
 ## How a page works
@@ -89,4 +92,4 @@ Rule problems throw `BookingError` with a sentence for the user, which the page 
 
 - No logins: the user dropdown is trusted, because this is an internal tool.
 - No email, calendar or chat integration.
-- No background jobs.
+- No background jobs. Unused bookings are released when anyone opens a page (`checkin.releaseNoShows`), with `released_at` set to the minute check-in closed, so the result is the same as a timer.
