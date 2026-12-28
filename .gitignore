@@ -1,0 +1,15 @@
+# Node.js packages (npm install puts them here)
+node_modules/
+
+# BMAD's helper scripts are Python, run by uv
+__pycache__/
+*.pyc
+.venv/
+
+# RoomBook's demo database (rebuilt automatically)
+data/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

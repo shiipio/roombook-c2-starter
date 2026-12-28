@@ -1,0 +1,23 @@
+{
+  "name": "roombook",
+  "version": "1.0.0",
+  "description": "RoomBook: book a meeting room in the office",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning app/server.ts",
+    "test": "tsc && node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"tests/**/*.test.ts\"",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "hono": "4.13.28"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}
