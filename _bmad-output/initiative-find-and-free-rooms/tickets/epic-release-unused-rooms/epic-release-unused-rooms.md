@@ -57,7 +57,7 @@ Booked rooms are rooms in use: no-shows fall from about 30% to under 10% (OKR-1)
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S2.1** | The booker or the host checks in from My bookings, from 5 minutes before to 10 minutes after the start; bookings can name a host. | E02-REQ-01, E02-REQ-02, E02-REQ-10, E02-REQ-11 | INV-1, INV-2, INV-3 | OKR-3 |
-| **S2.2** | Bookings nobody checks in by 10 minutes after the start are released, and the booker sees them as Released. | E02-REQ-03, E02-REQ-07 | INV-1, INV-2, INV-3 | OKR-1 |
+| **S2.2** | Bookings nobody checks in by 10 minutes after the start are released, and the booker sees them as Released. | E02-REQ-03, E02-REQ-04, E02-REQ-07 | INV-1, INV-2, INV-3 | OKR-1 |
 | **S2.3** | The rest of a released booking's time shows as free on Find a room and can be booked from the next 15-minute step. | E02-REQ-05, E02-REQ-06 | INV-1, INV-2, INV-3 | — |
 | **S2.4** | The Admin page shows, for each room, how many bookings were released and how many were checked in during the last 28 days. | E02-REQ-08, E02-REQ-09 | INV-1, INV-2, INV-3 | OKR-1, OKR-3 |
 | **S2.5** | Every booking, check-in and release appears in the booker's Outlook calendar, so people see a release where they already look. | E02-REQ-07 | INV-1, INV-2, INV-3 | — |
@@ -85,3 +85,5 @@ Booked rooms are rooms in use: no-shows fall from about 30% to under 10% (OKR-1)
 
 - Decision (2026-12-17): 10-minute release for every booking; the booker or host can check in (parent PRD).
 - Decision (2026-12-17): stories adopted from the Epic PRD slice map, plus S2.5 calendar sync so that releases show up where people already look.
+- Decision (2027-01-05, ready-to-build review): S2.5 calendar sync dropped; nobody asked for it and calendar integration is a non-goal of the initiative.
+- Decision (2027-01-05, ready-to-build review): E02-REQ-04 (all-day bookings) had no story; added to S2.2.

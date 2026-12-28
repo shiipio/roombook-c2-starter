@@ -77,4 +77,5 @@ Staff who need a room for 8 with a screen find one on their first search, and fe
 
 - Decision (2026-12-17): "nearest alternatives" means the rooms that match, at the nearest free times on the same day (Mei Ling Goh). Settles E01-OQ-1.
 - Decision (2026-12-17): stories adopted from the Epic PRD slice map, plus S1.5 room photos to make the results easier to judge.
+- Decision (2027-01-05, ready-to-build review): S1.5 room photos dropped; nobody asked for it and photos are a non-goal of the initiative.
 - Parked: OKR-2 is read from the Facilities complaint log, outside RoomBook, so no RoomBook requirement measures it (Epic PRD, Instrumentation).
