@@ -34,7 +34,7 @@ Go back to your own branch (`git switch team-blue`), or start one from checkpoin
 - Which files did it change?
 - Does it follow the guard rule? ☐ Yes ☐ No:
 - Does the filter work when you try it in the app?
-- Status it reached: ☐ built (a person still has to mark it done)
+- Status it reached: ☐ done (Amelia marks it done after her code review; you still accept it against the ACs in part 3)
 
 ## Part 3: Find what's wrong (45 min)
 **Branch:** `checkpoint/c2-cp5`. S1.1 is built, with **3 defects**. Its story and ACs: `_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/tickets/story-filter-by-minimum-capacity.md`.

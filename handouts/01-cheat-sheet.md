@@ -11,7 +11,7 @@
 | John, product manager | `/bmad-agent-pm` | PRD addendum, numbered requirements | The requirements |
 | Sofia, product owner | `/bmad-agent-po` | Epics and stories, each tracing to a requirement | The story list |
 | Sally, UX designer | `/bmad-agent-ux-designer` | Flows and screens | The screens |
-| Amelia, developer | `/bmad-agent-dev` | Builds one story, stops at **built** | Marking it done |
+| Amelia, developer | `/bmad-agent-dev` | Builds one story, reviews it, marks it **done** | Accepting it against the ACs |
 | Retrospective | `/bmad-retrospective` | What we learned from an epic | Changes to team rules |
 
 **Other tools:** `/bmad-deep-recon` investigates a question and cites its sources. `/grill-with-ui` questions your assumptions in the browser and can build a clickable prototype. `/bmad status` checks the setup.
