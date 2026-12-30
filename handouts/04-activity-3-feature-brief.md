@@ -51,12 +51,12 @@ Then check that the draft covers each part:
 **Would your group sign this off?** ☐ Yes ☐ Not yet, because:
 
 ## 5. Save your work
-Make your group's own branch and save your brief, grill write-up and recon report on it (use your group's name):
+Save your brief, grill write-up and recon report on `main` and push them to your fork:
 
 ```
-git switch -c team-blue-brief
 git add -A
 git commit -m "Our feature brief"
+git push
 ```
 
 The next activities start from the trainer's checkpoints, not from your own files, so the whole class works on the same version. Keep yours to compare.

@@ -16,14 +16,20 @@ Do this at least two days before the course, so we can help if something goes wr
 
    After installing, close the terminal and open a new one, so it can find the new tools.
 
-2. **Get the course project.** Open a terminal (Windows: *Terminal* or *PowerShell*; Mac: *Terminal*) and run:
+2. **Get the course project.** You work in your own copy of it on GitHub, called a **fork**, and save your work there.
+   - Sign in to GitHub, open <https://github.com/shiipio/roombook-c2-starter> and click **Fork**. On the "Create a new fork" page, **untick "Copy the main branch only"** (the course needs the checkpoint branches too), then click **Create fork**.
+   - Open a terminal (Windows: *Terminal* or *PowerShell*; Mac: *Terminal*) and clone your fork, with your GitHub username instead of `<you>`:
 
    ```
-   git clone https://github.com/shiipio/roombook-c2-starter roombook
+   git clone https://github.com/<you>/roombook-c2-starter roombook
    cd roombook
+   git remote add upstream https://github.com/shiipio/roombook-c2-starter
+   git config checkout.defaultRemote origin
    ```
 
-   If you have never used git on this laptop, tell it your name once, so you can save your work in class: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
+   The last two lines link the course's own project as `upstream`, so the trainer can get you a fresh copy of a checkpoint if you need one, and keep `git switch` using your fork. Your fork is public, like the course project, so only made-up RoomBook data goes in it.
+
+   If you have never used git on this laptop, tell it your name once, so you can save your work in class: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`. Then run `git push`: it should say *Everything up-to-date* (the first time, git may ask you to sign in to GitHub).
 
 3. **Run the setup check.**
 
@@ -31,7 +37,7 @@ Do this at least two days before the course, so we can help if something goes wr
    npm run check
    ```
 
-   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**, including "Claude Code is logged in". If a line says **FAIL**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
+   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**, including "Claude Code is logged in" and "Your fork". If a line says **FAIL** or **WARN**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
 
 4. **Check BMAD inside Claude Code.** In the same folder, type `claude` to start Claude Code, then type:
 
@@ -53,7 +59,7 @@ To run the tests: `npm test`.
 
 ## 3. Checkpoint branches
 
-A branch is a named version of the project; switching to one changes the files in your `roombook` folder to that version. The course moves through 7 checkpoints, plus one extra branch for Activity 5. Each checkpoint is a save point the whole class shares, and you can switch to one at any time, for example if your group falls behind or an AI run goes wrong.
+A branch is a named version of the project; switching to one changes the files in your `roombook` folder to that version. The course moves through 7 checkpoints, plus one extra branch for Activity 5. Each checkpoint is a save point for one stage of the course, and you can switch to one at any time, for example if your group falls behind. Your fork has its own copy of every checkpoint, so you work on the checkpoint branches directly.
 
 | Branch | What it contains |
 |---|---|
@@ -72,25 +78,21 @@ A branch is a named version of the project; switching to one changes the files i
 git switch checkpoint/c2-cp2
 ```
 
-This works on a fresh clone too: the first time, git makes a local copy of the shared checkpoint branch.
+This works on a fresh clone too: the first time, git makes a local copy of the checkpoint branch from your fork.
 
-If git says you have changes that would be overwritten, either keep your work on your own branch first (see below), or throw the changes away with `git restore .` (this cannot be undone).
+If git says you have changes that would be overwritten, either save your work first (see below), or throw the changes away with `git restore .` (this cannot be undone).
 
 After switching, stop RoomBook (Ctrl+C) and start it again. The demo data resets itself if a checkpoint needs it.
 
-**Make your own branch to work on** (do this before you ask an agent to change anything): switch to the checkpoint first, then make your branch from it.
-
-```
-git switch checkpoint/c2-cp3
-git switch -c team-blue-build
-```
-
-This makes a branch called `team-blue-build` that starts from checkpoint 3. Use your group's name. Never change or commit to the `checkpoint/...` branches or `main`: they are the shared reference points. To save your work on your branch:
+**Save your work** on the checkpoint you are on, and push it to your fork:
 
 ```
 git add -A
 git commit -m "our feature brief"
+git push
 ```
+
+`git push` sends your work to your fork on GitHub, never to the course's project. If a checkpoint goes wrong, ask the trainer: they can get you a fresh copy of it from the course's project (`upstream`).
 
 ## 4. Where things are
 

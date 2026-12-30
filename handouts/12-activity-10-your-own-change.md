@@ -3,7 +3,7 @@
 **Goal:** apply the method to your own work.
 
 ## 1. Pick a small change
-Use a change you could discuss outside your team. Leave out client names and any real customer or personal data.
+Use a change you could discuss outside your team. Leave out client names and any real customer or personal data. Your `roombook` fork on GitHub is public, so only made-up RoomBook data goes in it; the `my-change` folder below stays on your laptop and is never pushed.
 
 A product you work on:
 The change (one sentence):

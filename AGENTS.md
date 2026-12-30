@@ -6,7 +6,7 @@ Internal web app for booking the 6 meeting rooms in one office. TypeScript on No
 
 ## Policy
 
-- Work on your own branch. Never commit to `main` or any `checkpoint/*` branch; they are shared reference points.
+- Commit on the branch you are on: in the course, that is a `checkpoint/*` branch in the group's own fork. Don't create, switch or push branches unless a person asks.
 - Change one story at a time and stop for a person's review before starting the next.
 - Keep the demo data in `app/seed.ts` fictional; never add real names, emails or phone numbers.
 

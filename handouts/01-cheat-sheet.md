@@ -21,15 +21,17 @@
 ## Branches: save points
 A **branch** is a named version of the course project. Switching to a branch changes the files in your `roombook` folder to that version; the app and Claude Code then see those files.
 
-The **checkpoint branches** are save points the whole class shares, one per stage. Always use these two steps: jump to the checkpoint, then make your group's own branch from it before you change anything.
+The **checkpoint branches** are save points, one per stage. Your fork has its own copy of each one, so you work on the checkpoint itself: jump to it, do the activity, then save your work and push it to your fork.
 ```
 git switch checkpoint/c2-cp2-stories   # 1. jump to the checkpoint
-git switch -c team-blue-stories        # 2. your own branch from there (use your group's name)
+git add -A                             # 2. when you're done: save your work
+git commit -m "what we did"
+git push                               # 3. send it to your fork on GitHub
 ```
-- **Save your work** on your own branch: `git add -A`, then `git commit -m "what we did"`.
+- **`git push` goes to your fork**, never to the course's project. Your fork is public: only made-up RoomBook data goes in it.
 - **Which branch am I on?** `git branch --show-current`
-- **Never commit to a `checkpoint/...` branch or `main`.** Other activities need them unchanged.
-- **Git says your changes "would be overwritten"?** Save them on your own branch first, or throw them away with `git restore .` (this cannot be undone).
+- **Git says your changes "would be overwritten"?** Save them first (step 2), or throw them away with `git restore .` (this cannot be undone).
+- **A checkpoint went wrong?** Ask the trainer: they can get you a fresh copy from the course's project.
 - **After switching,** stop the app (Ctrl+C) and start it again (`npm start`).
 
 | # | Checkpoint | Used in |

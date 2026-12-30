@@ -23,7 +23,7 @@ First, by hand: a release summary must contain:
 - ☐ (your own)
 - ☐ (your own)
 
-Then ask the agent (on `checkpoint/c2-cp5`, where part 3 of Activity 7 left you, or on your own build branch with S1.1 built):
+Then ask the agent (on `checkpoint/c2-cp5`, where part 3 of Activity 7 left you, or on your own checkpoint 3 with S1.1 built):
 
 ```
 Write the release summary for S1.1.

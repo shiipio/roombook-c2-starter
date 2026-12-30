@@ -1,7 +1,7 @@
 # Activity 4: Gap hunt (60 min)
 
 **Goal:** review AI-written requirements for a change, and make them testable.
-**Branch:** `git switch checkpoint/c2-cp2` (you only read in this activity, so you don't need your own branch).
+**Branch:** `git switch checkpoint/c2-cp2` (you only read in this activity, so there's nothing to save).
 
 Read three files, all in `_bmad-output/initiative-find-and-free-rooms/`:
 - the PRD addendum: `prd-find-and-free-rooms/prd-find-and-free-rooms.md`
