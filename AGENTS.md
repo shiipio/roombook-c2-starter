@@ -1,4 +1,4 @@
-<!-- Verified 2026-12-27 against 59614d2. -->
+<!-- Verified 2026-12-27 against b77f511. -->
 
 # RoomBook
 
