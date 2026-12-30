@@ -94,6 +94,14 @@ function checkClaude() {
   const { code, out } = run(claude, ["--version"], 60_000);
   report(code === 0, "Claude Code", out.split("\n")[0] || "found",
     "run 'claude' once in a terminal and log in with the course account.");
+  if (code !== 0) return;
+  // `claude auth status` reads the saved login; it sends no prompt and uses none of your allowance.
+  // Only the yes/no is shown, never the account details it prints.
+  const status = run(claude, ["auth", "status", "--json"], 60_000);
+  const match = status.out.match(/"loggedIn"\s*:\s*(true|false)/);
+  const loggedIn = match?.[1] === "true";
+  report(loggedIn, "Claude Code is logged in", match ? (loggedIn ? "yes" : "no") : "could not check",
+    "run 'claude' in a terminal, log in with the course account, type /exit, then run this check again.");
 }
 
 function checkUv() {
@@ -188,6 +196,7 @@ console.log();
 if (results.every(Boolean)) {
   console.log("All checks passed. You're ready for the course.");
   console.log("Last step: open Claude Code in this folder and type  /bmad status");
+  console.log("If it offers to run bmad setup, say no: the course pins BMAD's version.");
 } else {
   console.log(`${results.filter((ok) => !ok).length} check(s) failed. See 'What to do' above.`);
   process.exitCode = 1;
