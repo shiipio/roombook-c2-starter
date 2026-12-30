@@ -1,7 +1,14 @@
 # Activity 4: Gap hunt (60 min)
 
 **Goal:** review AI-written requirements for a change, and make them testable.
-**Branch:** `checkpoint/c2-cp2`. Open the PRD addendum: `_bmad-output/initiative-find-and-free-rooms/prd-find-and-free-rooms/` and the two epic PRDs under `tickets/`.
+**Branch:** `git switch checkpoint/c2-cp2` (you only read in this activity, so you don't need your own branch).
+
+Read three files, all in `_bmad-output/initiative-find-and-free-rooms/`:
+- the PRD addendum: `prd-find-and-free-rooms/prd-find-and-free-rooms.md`
+- epic 1's PRD: `tickets/epic-find-the-right-room/prd-epic-find-the-right-room/prd-epic-find-the-right-room.md`
+- epic 2's PRD: `tickets/epic-release-unused-rooms/prd-epic-release-unused-rooms/prd-epic-release-unused-rooms.md`
+
+To open them, see "Opening the course files" on the cheat sheet. Words like OKR, invariant, CAP and EARS are explained there too. Skip the block of diagram code (marked `mermaid`).
 
 The addendum has **6 gaps**. Aim to find **at least 4**; all six is a bonus.
 
@@ -24,11 +31,13 @@ Ask John for Advanced Elicitation questions on the addendum:
 /bmad-agent-pm Give us Advanced Elicitation questions on the PRD addendum and its two epic PRDs. We are reviewing it for gaps; our group decides what to change, so don't edit the files.
 ```
 
+John asks a lot of questions (often 20 or more). Read the ones about your own gaps first, then skim the rest. He may briefly speak as other BMAD roles, such as Sofia; that's normal.
+
 - **Gaps the AI pointed at that we missed:**
 - **Gaps we found that the AI didn't:**
 - **Which gaps matter most, and who decides the fix?**
 
-The AI is good at finding gaps. **Your group decides** which matter and what the fix is.
+The AI usually points at most of the gaps, but not always all of them. **Your group decides** which matter and what the fix is.
 
 ## 3. QA: rewrite the 3 weakest acceptance criteria
 | Requirement ID | Given… | When… | Then… | Could it fail? How? |

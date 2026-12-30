@@ -3,12 +3,22 @@
 **Goal:** apply the method to your own work.
 
 ## 1. Pick a small change
+Use a change you could discuss outside your team. Leave out client names and any real customer or personal data.
+
 A product you work on:
 The change (one sentence):
 Who asked for it:
 
 ## 2. Get grilled
-Run `/grill-with-ui` on the change. The questions that made you think:
+Run the grill in its own folder, not in `roombook`: there it would read RoomBook's documents and house rules. In Claude Code, in the `roombook` folder, type:
+
+```
+Make a folder called my-change next to this roombook folder, and copy .claude/skills/grill-with-ui into my-change/.claude/skills/ so I can use it there.
+```
+
+Type `/exit`, then `cd ../my-change`, start `claude` again, and type `/grill-with-ui` followed by your change in one sentence.
+
+The questions that made you think:
 
 ## 3. One-page brief
 | Part | |
@@ -21,7 +31,9 @@ Run `/grill-with-ui` on the change. The questions that made you think:
 | Open questions | |
 
 ## 4. One story
-**As a** … **I want** … **so that** …
+**Story title:**
+
+**Traces to** (which part of your brief):
 
 | # | Given | When | Then |
 |---|---|---|---|

@@ -19,9 +19,11 @@ Do this at least two days before the course, so we can help if something goes wr
 2. **Get the course project.** Open a terminal (Windows: *Terminal* or *PowerShell*; Mac: *Terminal*) and run:
 
    ```
-   git clone <course repository link> roombook
+   git clone https://github.com/shiipio/roombook-c2-starter roombook
    cd roombook
    ```
+
+   If you have never used git on this laptop, tell it your name once, so you can save your work in class: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
 
 3. **Run the setup check.**
 
@@ -29,7 +31,7 @@ Do this at least two days before the course, so we can help if something goes wr
    npm run check
    ```
 
-   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**. If a line says **FAIL**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
+   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**, including "Claude Code is logged in". If a line says **FAIL**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
 
 4. **Check BMAD inside Claude Code.** In the same folder, type `claude` to start Claude Code, then type:
 
@@ -37,7 +39,7 @@ Do this at least two days before the course, so we can help if something goes wr
    /bmad status
    ```
 
-   It should say BMad Method 7.3.0 is installed. Type `/exit` to leave Claude Code.
+   It should say BMad Method 7.3.0 is installed. **If it offers to run `bmad setup`, say no:** the course pins BMAD's version, and setup would change it. Type `/exit` to leave Claude Code.
 
 ## 2. Start RoomBook
 
@@ -51,7 +53,7 @@ To run the tests: `npm test`.
 
 ## 3. Checkpoint branches
 
-The course moves through 7 checkpoints, plus one extra branch for Activity 5. Each one is a branch you can switch to at any time, for example if your group falls behind or an AI run goes wrong.
+A branch is a named version of the project; switching to one changes the files in your `roombook` folder to that version. The course moves through 7 checkpoints, plus one extra branch for Activity 5. Each checkpoint is a save point the whole class shares, and you can switch to one at any time, for example if your group falls behind or an AI run goes wrong.
 
 | Branch | What it contains |
 |---|---|
@@ -70,17 +72,20 @@ The course moves through 7 checkpoints, plus one extra branch for Activity 5. Ea
 git switch checkpoint/c2-cp2
 ```
 
+This works on a fresh clone too: the first time, git makes a local copy of the shared checkpoint branch.
+
 If git says you have changes that would be overwritten, either keep your work on your own branch first (see below), or throw the changes away with `git restore .` (this cannot be undone).
 
 After switching, stop RoomBook (Ctrl+C) and start it again. The demo data resets itself if a checkpoint needs it.
 
-**Make your own branch to work on** (do this before you ask an agent to change anything):
+**Make your own branch to work on** (do this before you ask an agent to change anything): switch to the checkpoint first, then make your branch from it.
 
 ```
-git switch -c team-blue checkpoint/c2-cp3
+git switch checkpoint/c2-cp3
+git switch -c team-blue-build
 ```
 
-This makes a branch called `team-blue` that starts from checkpoint 3. Use your group's name. Never change or commit to the `checkpoint/...` branches or `main`: they are the shared reference points. To save your work on your branch:
+This makes a branch called `team-blue-build` that starts from checkpoint 3. Use your group's name. Never change or commit to the `checkpoint/...` branches or `main`: they are the shared reference points. To save your work on your branch:
 
 ```
 git add -A
@@ -96,6 +101,8 @@ git commit -m "our feature brief"
 | `_bmad-output/` | Where BMAD writes the brief, PRD, epics and stories (from checkpoint 1) |
 | `handouts/` | Course handouts and templates |
 | `app/` | RoomBook's code (TypeScript). You will not need to read it. |
+
+To read the documents, ask Claude Code to summarise a file, or open it in VS Code and press Ctrl+Shift+V (Mac: Cmd+Shift+V) for a formatted preview. Open `.html` prototypes in your browser. The cheat sheet (`handouts/01-cheat-sheet.md`) has more.
 | `tests/` | RoomBook's tests |
 | `check.mjs` | The setup check (`npm run check`) |
 
