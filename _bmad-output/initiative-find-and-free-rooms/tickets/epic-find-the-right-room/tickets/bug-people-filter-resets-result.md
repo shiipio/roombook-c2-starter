@@ -4,7 +4,7 @@ ticket: 7
 status: done
 interactive: true
 review: "medium"
-baseline_revision: "97e28badacaaa82224cd818577f01768a4c88c8e"
+baseline_revision: "3094edf10ae9298f9b4602a292c97ba775b9d64b"
 ---
 
 # The people filter resets when the date changes: result
