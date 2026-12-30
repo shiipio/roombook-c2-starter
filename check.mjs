@@ -19,11 +19,19 @@ const BMAD_VERSION = "7.3.0";
 const NODE_MIN = [22, 18];
 const WINDOWS = process.platform === "win32";
 const results = [];
+let warnings = 0;
 
 function report(ok, name, detail = "", hint = "") {
   results.push(ok);
   console.log((ok ? "PASS  " : "FAIL  ") + name + (detail ? ": " + detail : ""));
   if (!ok && hint) console.log("      What to do: " + hint);
+}
+
+/** A problem you should fix before the course, but not one that stops RoomBook working. */
+function warn(name, detail, hint) {
+  warnings++;
+  console.log("WARN  " + name + ": " + detail);
+  console.log("      What to do: " + hint);
 }
 
 /** Full path of a program on the PATH, or null. Finds .exe and .cmd files on Windows too. */
@@ -141,6 +149,33 @@ function checkGrill() {
     "the course folder is incomplete. Clone it again, or ask the course team.");
 }
 
+function checkFork() {
+  // In class you push your work to your own fork. This only reads your local git setup;
+  // it does not contact GitHub.
+  const name = "Your fork";
+  const git = tool("git");
+  const origin = git ? run(git, ["remote", "get-url", "origin"], 60_000) : { code: 1, out: "" };
+  if (origin.code !== 0) {
+    warn(name, "this folder is not a git clone with an 'origin'",
+      "fork the course project on GitHub and clone your fork (handout 00, step 2).");
+    return;
+  }
+  if (/github\.com[/:]shiipio\/roombook-c2-starter(\.git)?\/?$/i.test(origin.out)) {
+    warn(name, "you cloned the course's own project, not your fork, so you can't save your work to GitHub",
+      "fork it on GitHub (handout 00, step 2), clone your fork into a new folder, and run this check there.");
+    return;
+  }
+  const branches = run(git, ["branch", "-r", "--list", "origin/checkpoint/c2-cp*"], 60_000).out;
+  const count = branches.split("\n").filter((line) => line.trim()).length;
+  if (count < 8) {
+    warn(name, `it has ${count} of the 8 checkpoint branches`,
+      "you probably left \"Copy the main branch only\" ticked. Delete the fork on GitHub (its Settings, at the bottom), " +
+        "fork again with that box unticked, then clone it again.");
+    return;
+  }
+  report(true, name, origin.out.replace(/^.*github\.com[/:]/i, "").replace(/\.git$/, "") + ", with all 8 checkpoint branches");
+}
+
 function freePort() {
   return new Promise((resolve) => {
     const probe = createServer();
@@ -191,10 +226,13 @@ checkClaude();
 checkUv();
 checkBmad();
 checkGrill();
+checkFork();
 await checkApp(nodeOk && packagesOk);
 console.log();
 if (results.every(Boolean)) {
-  console.log("All checks passed. You're ready for the course.");
+  console.log(warnings
+    ? `All checks passed, but fix the ${warnings} warning(s) above before the course. See 'What to do'.`
+    : "All checks passed. You're ready for the course.");
   console.log("Last step: open Claude Code in this folder and type  /bmad status");
   console.log("If it offers to run bmad setup, say no: the course pins BMAD's version.");
 } else {
