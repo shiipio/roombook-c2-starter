@@ -4,7 +4,7 @@ ticket: 2
 status: done
 interactive: true
 review: "medium"
-baseline_revision: "3094edf10ae9298f9b4602a292c97ba775b9d64b"
+baseline_revision: "6fe6db7459028304282b3fef1caebcb77e15b540"
 ---
 
 # S1.2 Filter rooms by equipment: result
