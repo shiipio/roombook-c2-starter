@@ -1,7 +1,7 @@
 # Activity 5: Epics, stories and screens (45 min)
 
 **Goal:** slice the change into small, buildable stories, and see how they change the screens.
-**Branch:** `checkpoint/c2-cp2-stories`. Sofia (`/bmad-agent-po`) has already broken the PRD into stories, so you can spend your time on the stories and the screens. Jump to the checkpoint (your fork has its own copy, so you work on it directly):
+**Branch:** `checkpoint/c2-cp2-stories`. Sofia (`/bmad-agent-po`) has already broken the PRD into stories, so you can spend your time on the stories and the screens. Jump to the checkpoint (your clone has its own copy, so you work on it directly):
 
 ```
 git switch checkpoint/c2-cp2-stories
@@ -51,10 +51,9 @@ Click through the prototype it builds, and give feedback **at most twice** (each
 - Is there any requirement with no story?
 - **For the debrief:** what did the prototype decide that no acceptance criterion asked for? Who agreed to it?
 
-Save your work on this checkpoint and push it to your fork:
+Save your work on this checkpoint:
 
 ```
 git add -A
 git commit -m "Our stories and screens"
-git push
 ```

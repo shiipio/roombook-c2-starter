@@ -51,12 +51,11 @@ Then check that the draft covers each part:
 **Would your group sign this off?** ☐ Yes ☐ Not yet, because:
 
 ## 5. Save your work
-Save your brief, grill write-up and recon report on `main` and push them to your fork:
+Save your brief, grill write-up and recon report on `main`:
 
 ```
 git add -A
 git commit -m "Our feature brief"
-git push
 ```
 
 The next activities start from the trainer's checkpoints, not from your own files, so the whole class works on the same version. Keep yours to compare.

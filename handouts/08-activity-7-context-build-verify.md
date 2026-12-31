@@ -1,7 +1,7 @@
 # Activity 7: Check the context, build one story, then review
 
 ## Part 1: Check the context, then add the guard rule (15 min)
-**Branch:** checkpoint 3, in your fork:
+**Branch:** checkpoint 3:
 
 ```
 git switch checkpoint/c2-cp3
@@ -18,7 +18,7 @@ Open `AGENTS.md` (or ask Claude Code to show it to you).
 | What does "check-in" mean here? Is it defined? | |
 | What does "released" mean? Is it defined? | |
 | Who should own this file? | |
-| The guard rule, added, committed and pushed? | ☐ |
+| The guard rule, added and committed? | ☐ |
 
 ### Before you add the rule: what does the AI plan? (2 min)
 Start `claude`, press **Shift+Tab** until it says **plan mode**, and type:
@@ -41,15 +41,14 @@ Start `claude` again and type:
 Add this rule to the Policy section of AGENTS.md: "Every page must work as plain HTML forms. Do not add JavaScript." Change nothing else.
 ```
 
-Check the change in `AGENTS.md`, type `/exit`, then save it on your checkpoint 3 and push it to your fork:
+Check the change in `AGENTS.md`, type `/exit`, then save it on your checkpoint 3:
 
 ```
 git add AGENTS.md
 git commit -m "Add the guard rule"
-git push
 ```
 
-Now `git status` should say *nothing to commit*, and *up to date with 'origin/checkpoint/c2-cp3'*.
+Now `git status` should say *nothing to commit*, and that your branch is *ahead of 'origin/checkpoint/c2-cp3' by 1 commit*: that's your rule, saved on your laptop.
 
 ## Part 2: Build one story (30 min)
 
@@ -89,15 +88,14 @@ Ask Amelia to build S1.1 from the story file on this branch (`_bmad-output/initi
 
 **Built is Amelia's status. Done is yours:** a person marks a story done after checking it against its acceptance criteria. You do that in part 3.
 
-When she's finished, save the build and push it to your fork:
+When she's finished, save the build:
 
 ```
 git add -A
 git commit -m "S1.1 built"
-git push
 ```
 
-If `git commit` says *nothing to commit*, Amelia has already committed it: `git push` is enough.
+If `git commit` says *nothing to commit*, Amelia has already committed it.
 
 Fast groups: build S1.2, the equipment filter, the same way.
 
