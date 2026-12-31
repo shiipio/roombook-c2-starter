@@ -4,7 +4,7 @@ ticket: 1
 status: built
 interactive: true
 review: "medium"
-baseline_revision: "6a9f16a214f9478873b3dd9506fa6a424e2131d4"
+baseline_revision: "5b593b4466db27bb428638e90989e2fb42e9c07c"
 ---
 
 # S1.1 Filter rooms by minimum capacity: result
