@@ -149,31 +149,25 @@ function checkGrill() {
     "the course folder is incomplete. Clone it again, or ask the course team.");
 }
 
-function checkFork() {
-  // In class you push your work to your own fork. This only reads your local git setup;
-  // it does not contact GitHub.
-  const name = "Your fork";
+function checkCheckpoints() {
+  // The course switches between the checkpoint branches of your clone. This only reads
+  // your local git setup; it does not contact GitHub.
+  const name = "Checkpoint branches";
+  const hint = "clone the course project again into a new folder, with the git clone command in handout 00 " +
+    "(step 2), not a ZIP download, and run this check there.";
   const git = tool("git");
-  const origin = git ? run(git, ["remote", "get-url", "origin"], 60_000) : { code: 1, out: "" };
-  if (origin.code !== 0) {
-    warn(name, "this folder is not a git clone with an 'origin'",
-      "fork the course project on GitHub and clone your fork (handout 00, step 2).");
-    return;
-  }
-  if (/github\.com[/:]shiipio\/roombook-c2-starter(\.git)?\/?$/i.test(origin.out)) {
-    warn(name, "you cloned the course's own project, not your fork, so you can't save your work to GitHub",
-      "fork it on GitHub (handout 00, step 2), clone your fork into a new folder, and run this check there.");
+  const inside = git ? run(git, ["rev-parse", "--is-inside-work-tree"], 60_000) : { code: 1, out: "" };
+  if (inside.code !== 0 || inside.out !== "true") {
+    warn(name, "this folder is not a git clone", hint);
     return;
   }
   const branches = run(git, ["branch", "-r", "--list", "origin/checkpoint/c2-cp*"], 60_000).out;
   const count = branches.split("\n").filter((line) => line.trim()).length;
   if (count < 8) {
-    warn(name, `it has ${count} of the 8 checkpoint branches`,
-      "you probably left \"Copy the main branch only\" ticked. Delete the fork on GitHub (its Settings, at the bottom), " +
-        "fork again with that box unticked, then clone it again.");
+    warn(name, `this clone has ${count} of the 8 checkpoint branches`, hint);
     return;
   }
-  report(true, name, origin.out.replace(/^.*github\.com[/:]/i, "").replace(/\.git$/, "") + ", with all 8 checkpoint branches");
+  report(true, name, "all 8 found");
 }
 
 function freePort() {
@@ -226,7 +220,7 @@ checkClaude();
 checkUv();
 checkBmad();
 checkGrill();
-checkFork();
+checkCheckpoints();
 await checkApp(nodeOk && packagesOk);
 console.log();
 if (results.every(Boolean)) {
