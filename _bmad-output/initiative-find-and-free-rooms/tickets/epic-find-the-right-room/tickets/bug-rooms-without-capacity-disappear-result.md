@@ -4,7 +4,7 @@ ticket: 8
 status: done
 interactive: true
 review: "medium"
-baseline_revision: "5914ec948683563126c55e9a75ccf3db9fa81045"
+baseline_revision: "2a3003f2a1bc045bc83ae84f9f5bc2eeeca2cdd2"
 ---
 
 # Rooms without a capacity disappear from filtered results: result
