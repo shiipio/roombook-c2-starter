@@ -22,7 +22,7 @@ Mr Tan's quarterly review with an external client, Meridian Logistics, was booke
 | 09:02 | Siti opens RoomBook on her phone. It does not load: RoomBook is only reachable on the office network. |
 | 09:10 | Check-in closes. Nobody has checked in. |
 | 09:11 | RoomBook releases the booking. Raffles shows as free from 09:15. |
-| 09:32 | Marcus Lee searches for 14 people with a screen, 09:45–10:45. Raffles is the only room listed. He books it for "Release 4.2 retrospective". |
+| 09:32 | Marcus Lee searches for 14 people with a screen, 09:45–10:45. Raffles is the only room listed that seats 14 (Sentosa is listed too, capacity "Not set"). He books it for "Release 4.2 retrospective". |
 | 09:44 | Marcus's team of eleven arrives at Raffles and finds the client meeting in progress. Marcus apologises; the team leaves. |
 | 09:50 | Marcus's team moves to Kampong (no screen) and Banyan. |
 | 10:20 | Mr Tan emails Mei Ling and the CIO: "This is exactly what I warned about in December. Please switch it off for directors." |

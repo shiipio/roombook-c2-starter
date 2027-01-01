@@ -11,7 +11,7 @@ Exported from the IT service desk on 26 February 2027. 8 tickets mention RoomBoo
 | RB-105 | Tue 9 Feb | Mei Ling Goh, Facilities | Sentosa shows up in every search for big groups | Open |
 | RB-106 | Thu 11 Feb | Siti Rahman, Executive Assistant | Can I check in for Mr Tan in advance? | Open |
 | RB-107 | Wed 17 Feb | Marcus Lee, QA Engineer | Booked a free room and walked into a director's meeting | Linked to INC-2027-02 |
-| RB-108 | Fri 19 Feb | Mei Ling Goh, Facilities | No-show count for Kampong is always 0 | Open |
+| RB-108 | Fri 19 Feb | Mei Ling Goh, Facilities | Kampong's no-show count leaves out all-day bookings | Open |
 
 ---
 
@@ -40,5 +40,5 @@ Exported from the IT service desk on 26 February 2027. 8 tickets mention RoomBoo
 
 *Service desk note:* linked to incident INC-2027-02.
 
-### RB-108: No-show count for Kampong is always 0
-> The Admin page says Kampong has 0 no-shows in the last 28 days. But I know at least two all-day interview bookings had nobody in the room all day (the candidates were moved online). Are all-day bookings counted anywhere? If not, our 22% is lower than the real number.
+### RB-108: Kampong's no-show count leaves out all-day bookings
+> The Admin page's no-show count for Kampong only counts the short bookings that were released. But I know at least two all-day interview bookings had nobody in the room all day (the candidates were moved online). Are all-day bookings counted anywhere? If not, our 22% is lower than the real number.
