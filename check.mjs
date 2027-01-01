@@ -201,7 +201,7 @@ async function checkApp(ready) {
     try {
       const page = await fetch(`http://127.0.0.1:${port}/`);
       ok = page.status === 200 && (await page.text()).includes("RoomBook");
-      detail = `it answered on port ${port}, then stopped again`;
+      detail = `it answered on port ${port} (the check then stopped it)`;
       break;
     } catch {
       await new Promise((r) => setTimeout(r, 500));
