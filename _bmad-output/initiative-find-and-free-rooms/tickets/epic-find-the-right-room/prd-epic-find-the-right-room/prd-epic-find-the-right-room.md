@@ -35,7 +35,7 @@ Today (v1) the Find a room page asks for a date, start and end, and lists every 
 ## Journeys and flows
 
 **E01-UJ-1 — Priya gets a room for 8 with a screen.**
-1. Priya opens Find a room and chooses tomorrow, 10:00 to 11:00.
+1. Priya opens Find a room and chooses a day next week with no bookings yet, 10:00 to 11:00.
 2. She enters 8 people (E01-REQ-01) and ticks Screen (E01-REQ-02).
 3. RoomBook lists Banyan (8, screen, whiteboard) and Raffles (20, screen, video, whiteboard), each with capacity and equipment (E01-REQ-03).
 4. She books Banyan.
@@ -47,7 +47,7 @@ Today (v1) the Find a room page asks for a date, start and end, and lists every 
 - **E01-REQ-01 — Minimum people:** WHEN a user enters a number of people and searches, RoomBook shall list only free rooms whose capacity is equal to or greater than that number.
   - *Acceptance:* a search for 8 people lists Banyan (8), Kampong (10) and Raffles (20) when they are free, and does not list Merlion (4) or Orchid (6).
 - **E01-REQ-02 — Equipment:** WHEN a user ticks one or more equipment items (screen, video, whiteboard) and searches, RoomBook shall list only free rooms that have every ticked item.
-  - *Acceptance:* a search for 8 people with Screen ticked lists Banyan and Raffles, and does not list Kampong.
+  - *Acceptance:* a search for 8 people with Screen ticked lists Banyan and Raffles when they are free, and does not list Kampong.
 - **E01-REQ-03 — Room details in results:** RoomBook shall show each listed room's capacity and equipment in the search results.
   - *Acceptance:* the Banyan row shows "8 people" and "screen, whiteboard".
 - **E01-REQ-04 — No room matches:** IF no free room matches the search, THEN RoomBook shall say "No room matches" and list up to 3 nearest alternatives.
@@ -97,4 +97,4 @@ None.
 
 ## Open questions
 
-- **E01-OQ-1:** what counts as "nearest" for alternatives: the same room at another time, or another room at the same time? Owner: Mei Ling. Needed before S4. Blocks E01-REQ-04.
+- **E01-OQ-1:** what counts as "nearest" for alternatives: the same room at another time, or another room at the same time? Owner: Mei Ling. Needed before S4. Blocks E01-REQ-04. *Settled 2026-12-17 (Mei Ling Goh): the rooms that match, at the nearest free times on the same day; see the epic's Notes.*

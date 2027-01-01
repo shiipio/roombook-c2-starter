@@ -49,7 +49,7 @@ Staff who need a room for 8 with a screen find one on their first search, and fe
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1.1** | Staff enter how many people are coming and see only the free rooms that seat at least that many. | E01-REQ-01, E01-REQ-05, E01-REQ-06 | INV-1 | OKR-2 |
-| **S1.2** | Staff tick screen, video or whiteboard and see only the free rooms that have everything they ticked. | E01-REQ-02 | INV-1 | OKR-2 |
+| **S1.2** | Staff tick screen, video or whiteboard and see only the free rooms that have everything they ticked. | E01-REQ-02, E01-REQ-05, E01-REQ-06 | INV-1 | OKR-2 |
 | **S1.3** | Each room in the search results shows how many people it seats and what equipment it has. | E01-REQ-03 | INV-1 | OKR-2 |
 | **S1.4** | When no free room fits, RoomBook says so and suggests up to 3 nearest alternatives on the same day. | E01-REQ-04 | INV-1 | — |
 | **S1.5** | Each room in the search results shows a photo, so staff can see the layout before they book. | E01-REQ-03 | INV-1 | — |
