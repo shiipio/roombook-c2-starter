@@ -41,7 +41,7 @@ git commit -m "what we did"
 | 2-stories | PRD addendum plus Sofia's stories (`tickets.toml`) | Activity 5 |
 | 3 | Epics and stories | Activities 6–7 |
 | 4 | House rules (`AGENTS.md`) with the guard rule | Activity 7 |
-| 5 | Story S1.1 built | Activity 7, part 3 |
+| 5 | Story S1.1 built | Activity 7 part 3, Activity 8 |
 | 6 | Released, with 4 weeks of evidence | Activity 9 |
 
 The branch name is `checkpoint/c2-cp` plus the number in the first column, for example `checkpoint/c2-cp2-stories`.
@@ -62,7 +62,7 @@ You never need to read code. To read a document:
 - **EARS:** a way to write a requirement: "WHEN something happens, the system SHALL do this."
 
 ## On Windows
-- Stopping the app with Ctrl+C asks "Terminate batch job (Y/N)?": type **Y** and press Enter.
+- Stopping the app with Ctrl+C may ask "Terminate batch job (Y/N)?": type **Y** and press Enter.
 - If Shift+Tab doesn't switch Claude Code to plan mode, try **Alt+M**.
 
 ## Writing an acceptance criterion

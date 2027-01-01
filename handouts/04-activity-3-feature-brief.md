@@ -24,10 +24,10 @@ Each question has a **recommended option**. That's the AI's opinion, not Mei Lin
 | | | | |
 
 ## 3. Draft the brief with Mary (`/bmad-agent-analyst`)
-Type this in Claude Code as one message, with your grill file's name (for example `docs/mei-lings-request-design.md`) and your interview notes at the end. Mary only knows what you give her.
+Type this in Claude Code as one message, with your grill write-up's file name (for example `docs/mei-lings-request-design.md`) and your interview notes filled in. Mary only knows what you give her.
 
 ```
-/bmad-agent-analyst Draft a feature brief for this change from docs/feature-request.md, docs/email-mr-tan.md, the grill write-up docs/<your grill file>-design.md and our interview notes. Keep it to one page. Our interview notes: <type your notes here>
+/bmad-agent-analyst Draft a feature brief for this change from docs/feature-request.md, docs/email-mr-tan.md, the grill write-up <your grill write-up, for example docs/mei-lings-request-design.md> and our interview notes. Keep it to one page. Our interview notes: <type your notes here>
 ```
 
 Then check that the draft covers each part:

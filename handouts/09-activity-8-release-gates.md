@@ -8,7 +8,7 @@
 | Change a button label | | | | |
 | S1.1 capacity filter | | | | |
 | E1 Find the right room | | | | |
-| E2 Auto-release of unused rooms | | | | |
+| E2 Release unused rooms (auto-release) | | | | |
 | Change the booking hours | | | | |
 
 **When a check fails, or an AC is only partly met, who decides?**

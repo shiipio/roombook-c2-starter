@@ -1,4 +1,4 @@
-# Activity 7: Check the context, build one story, then review
+# Activity 7: Check the context, build one story, then review (90 min)
 
 ## Part 1: Check the context, then add the guard rule (15 min)
 **Branch:** checkpoint 3:
@@ -21,7 +21,7 @@ Open `AGENTS.md` (or ask Claude Code to show it to you).
 | The guard rule, added and committed? | ☐ |
 
 ### Before you add the rule: what does the AI plan? (2 min)
-Start `claude`, press **Shift+Tab** until it says **plan mode**, and type:
+Start `claude`, press **Shift+Tab** until it says **plan mode** (on Windows, if Shift+Tab doesn't switch, press **Alt+M**), and type:
 
 ```
 On Find a room, make the results update straight away as I type the number of people, without pressing Search.
@@ -77,7 +77,7 @@ git switch checkpoint/c2-cp3
 Ask Amelia to build S1.1 from the story file on this branch (`_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/tickets/story-filter-by-minimum-capacity.md`):
 
 ```
-/bmad-agent-dev Build S1.1 Filter by minimum capacity from its story file on this branch and its acceptance criteria.
+/bmad-agent-dev Build S1.1 Filter rooms by minimum capacity from its story file on this branch and its acceptance criteria.
 ```
 
 - What did it ask you before building?
@@ -100,14 +100,14 @@ If `git commit` says *nothing to commit*, Amelia has already committed it.
 Fast groups: build S1.2, the equipment filter, the same way.
 
 ## Part 3: Find what's wrong (45 min)
-**Branch:** `git switch checkpoint/c2-cp5`, then stop the app (Ctrl+C) and start it again. S1.1 is built on this checkpoint, with **3 defects**. Its story and ACs: `_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/tickets/story-filter-by-minimum-capacity.md`.
+**Branch:** `git switch checkpoint/c2-cp5`. If the app is running, stop it (Ctrl+C). S1.1 is built on this checkpoint, with **3 defects**. Its story and ACs: `_bmad-output/initiative-find-and-free-rooms/tickets/epic-find-the-right-room/tickets/story-filter-by-minimum-capacity.md`.
 
 ### By hand first (20 min, no AI)
 Start the app (`npm start`) and test S1.1 against each of its acceptance criteria.
 
 ### Then ask the AI, and compare
 ```
-We're QA for story S1.1, Filter by minimum capacity, which is built on this branch. Test it against the acceptance criteria in its story file, in the running app as well as the code, and list every defect you find. Don't fix anything.
+We're QA for story S1.1, Filter rooms by minimum capacity, which is built on this branch. Test it against the acceptance criteria in its story file, in the running app as well as the code, and list every defect you find. Don't fix anything.
 ```
 
 - **Defects the AI found that we missed:**

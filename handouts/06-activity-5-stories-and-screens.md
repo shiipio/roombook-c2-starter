@@ -19,7 +19,7 @@ To read them, see "Opening the course files" on the cheat sheet. In each `[[entr
 
 **Your task:** Sofia gave 4 stories per epic. **Cut or merge one story in each epic**, and check that each story's `covers` really matches its title. Don't change the files: make your edits on paper, in the table below.
 
-Sofia's titles are her own. Tomorrow's reference list numbers the stories S1.1, S1.2 and so on: her epic 1, story 1, "Filter by people", is **S1.1 Filter by minimum capacity**.
+Sofia's titles are her own. Tomorrow's reference list numbers the stories S1.1, S1.2 and so on: her epic 1, story 1, "Filter by people", is **S1.1 Filter rooms by minimum capacity**.
 
 | Epic | Story (title in `tickets.toml`) | Traces to requirement (`covers`) | ACs written? | Small enough to build and check in one sitting? |
 |---|---|---|---|---|

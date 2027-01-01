@@ -10,10 +10,10 @@ Read three files, all in `_bmad-output/initiative-find-and-free-rooms/`:
 
 To open them, see "Opening the course files" on the cheat sheet. Words like OKR, invariant, CAP and EARS are explained there too. Skip the block of diagram code (marked `mermaid`).
 
-The addendum has **6 gaps**. Aim to find **at least 4**; all six is a bonus.
+The three files have **6 gaps** between them. Aim to find **at least 4**; all six is a bonus.
 
 ## 1. By hand first (20 min, no AI)
-Read the addendum as a group. Types of gap to look for: ambiguous wording · a missing edge case · something that can't be measured · a conflict with the existing product · a missing user · an acceptance criterion that can't fail.
+Read the three files as a group. Types of gap to look for: ambiguous wording · a missing edge case · something that can't be measured · a conflict with the existing product · a missing user · an acceptance criterion that can't fail.
 
 | # | Requirement ID | What's wrong | Type of gap | Our fix |
 |---|---|---|---|---|

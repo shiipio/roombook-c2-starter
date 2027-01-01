@@ -33,7 +33,7 @@ Do this at least two days before the course, so we can help if something goes wr
    npm run check
    ```
 
-   The first time, it installs RoomBook's packages (`npm install`; nothing needs compiling). Every line should say **PASS**, including "Claude Code is logged in" and "Checkpoint branches". If a line says **FAIL** or **WARN**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
+   The first time, it installs RoomBook's packages (`npm ci`, the exact versions; nothing needs compiling). Every line should say **PASS**, including "Claude Code is logged in" and "Checkpoint branches". If a line says **FAIL** or **WARN**, it tells you what to do. If you are stuck, send a screenshot of the whole window to the course team.
 
 4. **Check BMAD inside Claude Code.** In the same folder, type `claude` to start Claude Code, then type:
 
@@ -49,7 +49,7 @@ Do this at least two days before the course, so we can help if something goes wr
 npm start
 ```
 
-Open the link it prints (usually <http://127.0.0.1:8000>) in your browser. Choose who you are from the list, then find and book a room. To stop RoomBook, click in the terminal window and press **Ctrl+C**.
+Open the link it prints (usually <http://127.0.0.1:8000>) in your browser. Choose who you are from the list, then find and book a room. To stop RoomBook, click in the terminal window and press **Ctrl+C** (on a Mac too: Control+C, not Cmd+C).
 
 To run the tests: `npm test`.
 
@@ -62,8 +62,8 @@ A branch is a named version of the project; switching to one changes the files i
 | `checkpoint/c2-cp0` | The starting point: RoomBook v1, its documents, Mei Ling's request and Mr Tan's email (same as `main`) |
 | `checkpoint/c2-cp1` | A feature brief from Mary, the analyst |
 | `checkpoint/c2-cp2` | A PRD addendum from John, the product manager |
-| `checkpoint/c2-cp2-stories` | Checkpoint 2 plus Sofia's story breakdown, as she writes it (8 stories in `tickets.toml`), so Activity 5 can start from it |
-| `checkpoint/c2-cp3` | Epics and stories from Sofia, the product owner, and sketches of the changed screens |
+| `checkpoint/c2-cp2-stories` | Checkpoint 2 plus Sofia's story breakdown, as she writes it (4 stories per epic, in each epic's `tickets.toml`), so Activity 5 can start from it |
+| `checkpoint/c2-cp3` | Epics and stories from Sofia, the product owner, and sketches of the changed screens. Nothing is built yet, not even S1.1: you build it in Activity 7 |
 | `checkpoint/c2-cp4` | The project context file (`AGENTS.md`) with a guard rule added |
 | `checkpoint/c2-cp5` | Story S1.1 built |
 | `checkpoint/c2-cp6` | Both epics released, plus 4 weeks of evidence from after the release |
@@ -114,7 +114,8 @@ BMAD Method is MIT licensed, © BMad Code, LLC (<https://github.com/bmad-code-or
 ## 6. If something goes wrong
 
 - **"command not found" or "is not recognized"** after installing a tool: close the terminal, open a new one, and try again.
-- **`npm install` fails behind a company proxy:** ask IT for the proxy address, then run `npm config set proxy http://<address>` and `npm config set https-proxy http://<address>`, and run the check again.
+- **Windows: "npm.ps1 cannot be loaded because running scripts is disabled on this system":** type `npm.cmd` instead of `npm` (for example `npm.cmd run check`), or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell and answer **Y**.
+- **`npm ci` or `npm install` fails behind a company proxy:** ask IT for the proxy address, then run `npm config set proxy http://<address>` and `npm config set https-proxy http://<address>`, and run the check again.
 - **RoomBook says a port is in use:** it picks the next free port by itself; use the link it prints.
 - **The demo data looks odd:** stop RoomBook, delete the `data` folder, and start it again.
 - **Anything else:** run `npm run check` and send a screenshot to the course team.

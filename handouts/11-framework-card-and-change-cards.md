@@ -21,7 +21,7 @@
 
 **Card C:** Deliver epic E1, *Find the right room*, as a whole.
 
-**Card D:** Deliver epic E2, *Auto-release unused rooms*. It cancels people's bookings.
+**Card D:** Deliver epic E2, *Release unused rooms* (auto-release). It cancels people's bookings.
 
 **Card E:** RoomBook v2 for all 5 offices, each with its own opening hours.
 
