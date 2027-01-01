@@ -98,10 +98,10 @@ Your work stays on your laptop: you never push. If a checkpoint goes wrong, ask 
 | `_bmad-output/` | Where BMAD writes the brief, PRD, epics and stories (from checkpoint 1) |
 | `handouts/` | Course handouts and templates |
 | `app/` | RoomBook's code (TypeScript). You will not need to read it. |
-
-To read the documents, ask Claude Code to summarise a file, or open it in VS Code and press Ctrl+Shift+V (Mac: Cmd+Shift+V) for a formatted preview. Open `.html` prototypes in your browser. The cheat sheet (`handouts/01-cheat-sheet.md`) has more.
 | `tests/` | RoomBook's tests |
 | `check.mjs` | The setup check (`npm run check`) |
+
+To read the documents, ask Claude Code to summarise a file, or open it in VS Code and press Ctrl+Shift+V (Mac: Cmd+Shift+V) for a formatted preview. Open `.html` prototypes in your browser. The cheat sheet (`handouts/01-cheat-sheet.md`) has more.
 
 ## 5. Tool versions (pinned for this course)
 

@@ -48,7 +48,7 @@ git add AGENTS.md
 git commit -m "Add the guard rule"
 ```
 
-Now `git status` should say *nothing to commit*, and that your branch is *ahead of 'origin/checkpoint/c2-cp3' by 1 commit*: that's your rule, saved on your laptop.
+Now `git status` should say *nothing to commit*, and that your branch is *ahead of 'origin/checkpoint/c2-cp3' by 1 commit*: that's your rule, saved on your laptop. Git may also suggest `git push`: ignore it. In this course you never push.
 
 ## Part 2: Build one story (30 min)
 
