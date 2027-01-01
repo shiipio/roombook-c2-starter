@@ -4,7 +4,7 @@ ticket: 4
 status: done
 interactive: true
 review: "medium"
-baseline_revision: "6fe6db7459028304282b3fef1caebcb77e15b540"
+baseline_revision: "5914ec948683563126c55e9a75ccf3db9fa81045"
 ---
 
 # S1.4 Say when no room matches, and suggest the nearest alternatives: result

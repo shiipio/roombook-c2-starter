@@ -4,7 +4,7 @@ ticket: 6
 status: done
 interactive: true
 review: "medium"
-baseline_revision: "6fe6db7459028304282b3fef1caebcb77e15b540"
+baseline_revision: "5914ec948683563126c55e9a75ccf3db9fa81045"
 ---
 
 # A room for exactly 8 is missing from "8 or more": result
